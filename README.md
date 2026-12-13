@@ -32,16 +32,18 @@ This is an independent, **solo-created open-source project** built end-to-end by
 
 ---
 
-## Getting Started (Windows / Desktop)
+## Getting Started (Separate v2 & v1 Commands)
 
-### 1. Install Dependencies
+### Run **v2** (Recommended Latest)
 ```bash
-pip install numpy sounddevice soundfile customtkinter pillow mutagen pedalboard
+pip install sounddevice soundfile customtkinter pillow mutagen pedalboard
+python V2/playerV2.py
 ```
 
-### 2. Run EQ Player (v2)
+### Run **v1** (Base Release)
 ```bash
-python V2/playerV2.py
+pip install numpy sounddevice soundfile customtkinter pedalboard
+python V1/playerV1.py
 ```
 
 ---
@@ -62,6 +64,12 @@ python V2/playerV2.py
 - Increased audio callback `BLOCK` size from `2048` to `4096` frames to reduce CPU load on older processors.
 - Fixed vertical EQ slider direction (`from_=-12, to=12`) and compact dB readout formatting.
 
+**v2 Install & Run:**
+```bash
+pip install sounddevice soundfile customtkinter pillow mutagen pedalboard
+python V2/playerV2.py
+```
+
 ---
 
 ### **v1 (`V1/playerV1.py`) — Base Release**
@@ -69,6 +77,12 @@ python V2/playerV2.py
 - Added `.flac` file loading and real-time audio output streaming (`soundfile` + `sounddevice`).
 - Added 10-band peak equalizer (`31 Hz` – `16 kHz`), preamp gain control, and `-1.0 dB` limiter (`pedalboard`).
 - Built dark-mode desktop interface with `Browse FLAC`, `Play`, `Pause`, and `Reset EQ` controls (`customtkinter`).
+
+**v1 Install & Run:**
+```bash
+pip install numpy sounddevice soundfile customtkinter pedalboard
+python V1/playerV1.py
+```
 
 ---
 
