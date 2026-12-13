@@ -2,6 +2,8 @@
 
 A fast, lightweight **Windows desktop music player and real-time audio equalizer** built in Python for lossless **FLAC, WAV, OGG, and MP3** playback. Designed as a clean **Poweramp-inspired desktop alternative** with real-time 20-band log-scale EQ, album art display, playlist queueing, and output device selection.
 
+> **Tag along & stay tuned!** We're uploading builds milestone by milestone from the early foundation upward—star or watch this repo to follow along, because some seriously exciting upgrades and features are already built and rolling out soon.
+
 ---
 
 ## Project Goal
