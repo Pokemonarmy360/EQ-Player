@@ -59,6 +59,9 @@ This is an independent, **solo-created open-source project** built end-to-end by
 - **Removed Separate `Play` & `Pause` Buttons (`v1` & `v2`):** Merged into a unified **`Play` / `Pause`** toggle button (`toggle_play`).
 - **Removed Read-Only Queue Textbox (`v2`):** Replaced V2's non-clickable `CTkTextbox` playlist with an interactive clickable track list (`CTkScrollableFrame`).
 
+- <img width="2560" height="1392" alt="Screenshot 2026-12-15 195759" src="https://github.com/user-attachments/assets/198ed51c-12dd-469b-b89b-6eecd5bf6dbd" />
+
+
 #### How to Install v3
 ```bash
 pip install numpy sounddevice soundfile customtkinter pillow mutagen pedalboard miniaudio
