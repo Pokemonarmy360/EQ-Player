@@ -1,4 +1,5 @@
-<img width="1280" height="520" alt="eq_player_banner_final" src="https://github.com/user-attachments/assets/064328fb-9edd-4615-ae24-d7f5099c2362" />
+<img width="1280" height="520" alt="eq_player_banner_final" src="https://github.com/user-attachments/assets/0d7a20ba-e115-4c66-a9ba-7edc85ef2cf0" />
+
 
 # 🎧 EQ Player — Desktop FLAC & Lossless Audio Player with 31-Band Studio EQ
 
