@@ -1,12 +1,12 @@
-# EQ Player — Desktop FLAC & Lossless Audio Player with Real-Time 20-Band Equalizer
+# 🎧 EQ Player — Desktop FLAC & Lossless Audio Player with 31-Band Studio EQ
 
-A fast, lightweight **Windows desktop music player and real-time audio equalizer** built in Python for lossless **FLAC, WAV, OGG, and MP3** playback. Designed as a clean **Poweramp-inspired desktop alternative** with real-time 20-band log-scale EQ, album art display, playlist queueing, and output device selection.
+A fast, lightweight **Windows desktop music player and real-time audio equalizer** built in Python for lossless **FLAC, WAV, OGG, MP3, M4A, and AAC** playback. Designed as a clean **Poweramp-inspired desktop alternative** featuring a switchable 10/31-band studio EQ, built-in presets, synced `.lrc` lyrics, ambient cover glow, and live output device switching.
 
-> **Tag along & stay tuned!** We're uploading builds milestone by milestone from the early foundation upward—star or watch this repo to follow along, because some seriously exciting upgrades and features are already built and rolling out soon.
+> 🚀 **Tag along & stay tuned!** We're releasing builds milestone by milestone from the early foundation upward—**star** or **watch** this repo to follow along, because some seriously exciting upgrades and features are already built and rolling out soon!
 
 ---
 
-## Project Goal
+## 🎯 Project Goal
 
 The goal of **EQ Player** is to bring a responsive, dedicated **Poweramp-inspired desktop music & equalizer experience** to Windows—focused on clean lossless audio playback and real-time DSP sound shaping without heavy bloat.
 
@@ -14,25 +14,55 @@ This is an independent, **solo-created open-source project** built end-to-end by
 
 ---
 
-## Key Features (v2)
+## ✨ Key Features (v3)
 
-- **Lossless & Multi-Format Audio Playback:** Plays **FLAC, MP3, WAV, and OGG** files in 32-bit float (`soundfile` + `sounddevice`, 4096-frame block buffering for low CPU usage).
-- **Real-Time 20-Band Log-Scale Equalizer:** Two bands per octave across `31 Hz – 19 kHz` (`Q = 2.0`, `±12 dB`) plus `Preamp` (`±12 dB`), powered by Spotify's `pedalboard` DSP engine.
-- **Metadata & Album Artwork:** Reads embedded **Title, Artist, Album**, and cover art (`140×140`) via `mutagen` and `Pillow`.
-- **Folder Scanning, Queue & Shuffle:** Multi-file `Add Songs`, recursive alphabetical `Open Folder`, `Clear`, `Prev` / `Next`, live queue view, `Shuffle` toggle, and automatic track advance.
-- **Audio Output Device Selector:** Choose `System default` or any system audio output device & Windows host API.
-- **Clean Dark Desktop UI:** `1100×660` dark theme (`#0e0f11` / `#16181b`) with teal (`#1DB9C3`) accents.
-
----
-
-## Repository Structure
-
-- [`V1/playerV1.py`](V1/playerV1.py) — Base 10-band FLAC player release (`v1`)
-- [`V2/playerV2.py`](V2/playerV2.py) — 20-band multi-format player with queue, artwork & output device selector (`v2`)
+- **🎵 Multi-Format & M4A/AAC Playback:** Plays **FLAC, MP3, WAV, OGG, M4A, and AAC** files in 32-bit float (`soundfile` + `miniaudio` fallback + `sounddevice`, 4096-frame block buffering).
+- **🎛️ Switchable 10-Band & 31-Band Studio Equalizer:** Toggle seamlessly between **10-band Normal (`Q = 1.4`)** and **31-band Studio (`20 Hz – 20 kHz`, `Q = 4.3`)** with click-to-type exact dB input.
+- **💾 Presets & Persistent Settings:** Built-in **Bass boost**, **Treble boost**, and **Vocal** presets, custom **Save / Delete** presets, and auto-saved settings (`%APPDATA%\EQPlayer\settings.json`).
+- **🎤 Synced Timed Lyrics Panel:** Reads `.lrc` sidecar files or embedded lyrics tags (`USLT` / `syncedlyrics` / `©lyr`) with a collapsible 3-line synced viewer (`♫`).
+- **🎨 Ambient Cover Glow & Blurred Backdrop:** Extracts dominant album colors for a soft radial glow behind the cover and a darkened blurred window background.
+- **⏱️ Scrubbable Seek Bar & Clickable Queue:** Jump anywhere in a track with live timecodes, click any track in the scrollable queue, and switch **Output Devices** live without losing playback position.
 
 ---
 
-## Versions
+## 📁 Repository Structure
+
+- [`V1/playerV1.py`](V1/playerV1.py) — Base 10-band FLAC player (`v1`)
+- [`V2/playerV2.py`](V2/playerV2.py) — 20-band multi-format player with queue, artwork & device selector (`v2`)
+- [`V3/playerV3.py`](V3/playerV3.py) — 10/31-band studio EQ, presets, M4A/AAC, seek bar, synced lyrics & ambient glow (`v3`)
+
+---
+
+## 📦 Versions
+
+### **v3 (`V3/playerV3.py`) — Studio 31-Band EQ, Synced Lyrics, Presets & Ambient UI**
+
+#### ✨ New Features Added
+- Added **Dual-Mode Equalizer**: switch between **10-band Normal (`Q = 1.4`)** and **31-band Studio Advanced (`20 Hz – 20 kHz`, `Q = 4.3`)**, plus click-to-type exact dB values on any slider.
+- Added **EQ Presets**: built-in `Bass boost`, `Treble boost`, and `Vocal` curves plus **Save as new preset** and **Delete**.
+- Added **M4A & AAC playback** via `miniaudio` fallback decoder (`Source` class) alongside `.flac`, `.mp3`, `.wav`, and `.ogg`.
+- Added an interactive **Seek Bar** (`on_seek_drag` / `on_seek_release`) with live `0:00` current & total duration labels.
+- Added a collapsible **Synced Timed Lyrics Panel** (`♫` button) supporting `.lrc` sidecar files and embedded `USLT` / `syncedlyrics` / `©lyr` tags.
+- Added **Ambient Cover Glow & Blurred Album Backdrop** (`Pillow` + `numpy` `dominant_color`).
+- Added **Live Output Device Switching** (`switch_device`) keeping your exact song position, plus persistent `settings.json` saving EQ, mode, presets, folder, shuffle, and device.
+
+#### 🛠️ Bug Fixes & Optimizations
+- Fixed **Shuffle** rebuild (`rebuild_order`) so toggling shuffle mid-playback keeps the active song at index `0` instead of resetting the queue.
+- Added graceful error handling in `play_current()` so corrupted or unsupported files show an inline message instead of crashing.
+- Optimized progress/lyrics UI tick to `250 ms` (4 Hz) for minimal CPU usage.
+
+#### 🗑️ Removed / Replaced
+- **Removed 20-Band Fixed EQ (`v2`):** Replaced V2's fixed 20-band layout (`Q = 2.0`) with the switchable **10-Band Normal / 31-Band Studio** EQ.
+- **Removed Separate `Play` & `Pause` Buttons (`v1` & `v2`):** Merged into a unified **`Play` / `Pause`** toggle button (`toggle_play`).
+- **Removed Read-Only Queue Textbox (`v2`):** Replaced V2's non-clickable `CTkTextbox` playlist with an interactive clickable track list (`CTkScrollableFrame`).
+
+#### How to Install v3
+```bash
+pip install numpy sounddevice soundfile customtkinter pillow mutagen pedalboard miniaudio
+python V3/playerV3.py
+```
+
+---
 
 ### **v2 (`V2/playerV2.py`) — Multi-Format, 20-Band EQ & Queue Update**
 **New Features Added:**
@@ -70,7 +100,7 @@ python V1/playerV1.py
 
 ---
 
-## Creator & Tools
+## 👨‍💻 Creator & Tools
 
 - **Solo Creator:** [@Pokemonarmy360](https://github.com/Pokemonarmy360) — Concept, design, testing, and development.
 - **AI Tools Used:**
@@ -80,7 +110,7 @@ python V1/playerV1.py
 
 ---
 
-## Support / Contact
+## 💖 Support / Contact
 
 Want to help out, test builds, share feedback, or support this project?
 Feel free to reach out directly via GitHub: **[@Pokemonarmy360](https://github.com/Pokemonarmy360)**
