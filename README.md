@@ -70,6 +70,19 @@ This is an independent, **solo-created open-source project** built end-to-end by
 - **Removed Blocking Pop-Up Dialogs (`v3`):** Replaced pop-up input dialogs (`tkinter.simpledialog`) for EQ dB entry and preset naming with smooth in-place `InlineLineEdit` editors.
 - **Removed Single-File Script Layout (`v1 – v3`):** Split playback and DSP out of the main GUI script into [`V4.6.1/audio_engine.py`](V4.6.1/audio_engine.py) alongside [`V4.6.1/playerV4.6.1.py`](V4.6.1/playerV4.6.1.py).
 
+<table>
+  <tr>
+    <td align="center"><img width="270" alt="Screenshot 1" src="https://github.com/user-attachments/assets/711b6946-c28a-40af-a0e0-215d5a1e483a" /></td>
+    <td align="center"><img width="270" alt="Screenshot 2" src="https://github.com/user-attachments/assets/4a80cb0d-5765-408b-a2e1-b26bc45acc9c" /></td>
+    <td align="center"><img width="270" alt="Screenshot 3" src="https://github.com/user-attachments/assets/8be9a86b-3bbc-4f97-96bf-e2c3ceac86b8" /></td>
+  </tr>
+  <tr>
+    <td align="center"><img width="270" alt="Screenshot 4" src="https://github.com/user-attachments/assets/c6c3b01e-baee-438d-928d-a22aa7c0e153" /></td>
+    <td align="center"><img width="270" alt="Screenshot 5" src="https://github.com/user-attachments/assets/0100f58f-0e21-4bc3-a7d9-dbce72d665a5" /></td>
+    <td align="center"><img width="270" alt="Screenshot 6" src="https://github.com/user-attachments/assets/47c5646d-d374-43ec-b36c-550e3755cb5b" /></td>
+  </tr>
+</table>
+
 #### How to Install / Run v4.6.1
 - **Option 1 — Easy Windows `.exe` (Recommended for most users):**
   Download the ready-to-run **`EQ Player.exe`** directly from **[GitHub Releases (`V4.6.1`)](https://github.com/Pokemonarmy360/EQ-Player/releases/tag/V4.6.1)** — no Python installation needed!
