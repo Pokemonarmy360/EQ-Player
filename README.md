@@ -1,30 +1,35 @@
 <img width="1280" height="520" alt="eq_player_banner_final" src="https://github.com/user-attachments/assets/0d7a20ba-e115-4c66-a9ba-7edc85ef2cf0" />
 
 
-# 🎧 EQ Player — Desktop FLAC & Lossless Audio Player with 31-Band Studio EQ
+# 🎧 EQ Player — Windows Lossless Audio Player & 31-Band Studio Equalizer
 
-A fast, lightweight **Windows desktop music player and real-time audio equalizer** built in Python for lossless **FLAC, WAV, OGG, MP3, M4A, and AAC** playback. Designed as a clean **Poweramp-inspired desktop alternative** featuring a switchable 10/31-band studio EQ, built-in presets, synced `.lrc` lyrics, ambient cover glow, and live output device switching.
+A modern, high-resolution **Windows desktop music player and real-time audio equalizer** built with **PySide6 (Qt6)** and a dedicated 32-bit float DSP engine (`audio_engine.py`) for **FLAC, WAV, OGG, Opus, MP3, M4A, AAC, and MP4** playback. Designed as a sleek, liquid-glass **Poweramp-inspired desktop alternative** featuring **WASAPI Exclusive** output, `soxr` HQ streaming resampling, gapless transitions, AutoEQ import, ReplayGain, interactive synced lyrics, and a 48-band pitch-black music visualizer.
 
-> 🚀 **Tag along & stay tuned!** We're releasing builds milestone by milestone from the early foundation upward—**star** or **watch** this repo to follow along, because some seriously exciting upgrades and features are already built and rolling out soon!
+> ⚡ **Don't want to mess with Python or `.py` files?**
+> Skip all setup and head straight to the **[Releases (v4.6.1)](https://github.com/Pokemonarmy360/EQ-Player/releases)** page to download the standalone **`EQ Player.exe`** — just double-click and play!
+
+> 🚀 **Tag along & stay tuned!** We're releasing builds milestone by milestone from the early foundation upward—**star** or **watch** this repo to follow along, because even bigger upgrades are already in the works!
 
 ---
 
 ## 🎯 Project Goal
 
-The goal of **EQ Player** is to bring a responsive, dedicated **Poweramp-inspired desktop music & equalizer experience** to Windows—focused on clean lossless audio playback and real-time DSP sound shaping without heavy bloat.
+The goal of **EQ Player** is to bring a responsive, dedicated **Poweramp-inspired desktop music & equalizer experience** to Windows—focused on clean lossless audio playback, DAC/IEM-friendly DSP shaping, and modern visual polish without heavy bloat.
 
 This is an independent, **solo-created open-source project** built end-to-end by one creator ([@Pokemonarmy360](https://github.com/Pokemonarmy360)).
 
 ---
 
-## ✨ Key Features (v3)
+## ✨ Key Features (v4.6.1)
 
-- **🎵 Multi-Format & M4A/AAC Playback:** Plays **FLAC, MP3, WAV, OGG, M4A, and AAC** files in 32-bit float (`soundfile` + `miniaudio` fallback + `sounddevice`, 4096-frame block buffering).
-- **🎛️ Switchable 10-Band & 31-Band Studio Equalizer:** Toggle seamlessly between **10-band Normal (`Q = 1.4`)** and **31-band Studio (`20 Hz – 20 kHz`, `Q = 4.3`)** with click-to-type exact dB input.
-- **💾 Presets & Persistent Settings:** Built-in **Bass boost**, **Treble boost**, and **Vocal** presets, custom **Save / Delete** presets, and auto-saved settings (`%APPDATA%\EQPlayer\settings.json`).
-- **🎤 Synced Timed Lyrics Panel:** Reads `.lrc` sidecar files or embedded lyrics tags (`USLT` / `syncedlyrics` / `©lyr`) with a collapsible 3-line synced viewer (`♫`).
-- **🎨 Ambient Cover Glow & Blurred Backdrop:** Extracts dominant album colors for a soft radial glow behind the cover and a darkened blurred window background.
-- **⏱️ Scrubbable Seek Bar & Clickable Queue:** Jump anywhere in a track with live timecodes, click any track in the scrollable queue, and switch **Output Devices** live without losing playback position.
+- **🪟 Liquid-Glass PySide6 UI:** Rebuilt from the ground up in Qt6 (`GlassPanel`, custom `GlassToggleSwitch` pills, `RotaryDial` knobs, smooth `CoverGlow` radial ambient crossfades, borderless `F11` full-screen, and cascading `Esc` / click-outside drawer dismissal).
+- **🔊 Dedicated Audio Engine & WASAPI Exclusive (`audio_engine.py`):** Thread-safe 32-bit float processing with **WASAPI Exclusive** support (automatic WASAPI Shared fallback), **`soxr` HQ streaming resampling**, continuous FIFO output buffering, **gapless track transitions**, and a live **Signal Path Pill** (`amber` / `teal`).
+- **🎛️ Swipeable 10/31-Band Studio EQ + Tone, Tempo & Safety FX:**
+  - **Page 1 (Equalizer):** Toggle seamlessly between **10-band Normal** and **31-band Pro (`20 Hz – 20 kHz`)** with **13 built-in presets**, smooth curve carryover across band modes, inline numeric dB editing, and one-click **AutoEQ (`GraphicEQ:` `.txt`)** import.
+  - **Page 2 (`Tone, Tempo & Limiter`):** `Bass` & `Treble` shelf filters, `Stereo Expand`, `Balance`, WSOLA `Tempo` (`0.5x – 2.0x`), and an **IEM Safe Hard Limiter** (`-18.0` to `-0.1 dB`).
+- **🎧 ReplayGain & Reactive Visualizer:** `ReplayGain` (`Off` / `Track` / `Album`) with peak protection across FLAC/OGG/MP3/MP4, plus an optional pitch-black **48-band FFT spectrum visualizer** with waveform curve & peak caps.
+- **🎤 Wrapped Synced Lyrics (`LyricsBlossomCard`):** Reads `.lrc` sidecar files and embedded lyrics with multi-line wrapping (zero top/bottom clipping), progressive word highlight, blurred inactive lines, and **click-to-seek** timestamps.
+- **⌨️ Queue Search, Global Media Keys & Session Restore:** Expanded format support (`.flac`, `.mp3`, `.wav`, `.ogg`, `.m4a`, `.aac`, `.mp4`, `.opus`), `Ctrl+F` instant queue filter, infinite Shuffle wrap-around + 3-state Loop (including Folder Loop), perceptual master volume (`VolumePill`), global Windows media keys (`Play/Pause`, `Next`, `Prev`, `Stop`), and persistent debounced window/playback session restore.
 
 ---
 
@@ -33,10 +38,49 @@ This is an independent, **solo-created open-source project** built end-to-end by
 - [`V1/playerV1.py`](V1/playerV1.py) — Base 10-band FLAC player (`v1`)
 - [`V2/playerV2.py`](V2/playerV2.py) — 20-band multi-format player with queue, artwork & device selector (`v2`)
 - [`V3/playerV3.py`](V3/playerV3.py) — 10/31-band studio EQ, presets, M4A/AAC, seek bar, synced lyrics & ambient glow (`v3`)
+- [`V4.6.1/playerV4.6.1.py`](V4.6.1/playerV4.6.1.py) — Full PySide6 liquid-glass rewrite, AutoEQ, ReplayGain, visualizer, media keys & session restore (`v4.6.1`)
+- [`V4.6.1/audio_engine.py`](V4.6.1/audio_engine.py) — Modular 32-bit float audio engine, WASAPI Exclusive, `soxr` HQ resampler, DSP FX & gapless transition module
+- [`V4.6.1/version_info.txt`](V4.6.1/version_info.txt) — Windows executable metadata for PyInstaller `.exe` builds
 
 ---
 
 ## 📦 Versions
+
+### **v4.6.1 (`V4.6.1/`) — PySide6 Liquid-Glass Rewrite, Dedicated Audio Engine, WASAPI Exclusive, AutoEQ & Visualizer**
+
+> 📝 **Note on Missing Intermediate Versions (`v4.0` – `v4.6.0`):**
+> *Sorry for the big jump from `v3` straight to `v4.6.1`!* During the transition from `customtkinter` to `PySide6`, development moved super fast with heavy back-to-back local rewrites and bug-hunting sessions—unfortunately, those intermediate `v4.x` builds were overwritten locally before getting backed up cleanly. Rather than faking partial snapshots, **`v4.6.1`** picks up cleanly where everything stabilized!
+
+#### ✨ New Features Added
+- **Complete PySide6 (Qt6) Liquid-Glass UI Rewrite:** Replaced `customtkinter` with translucent `GlassPanel` overlays, animated `GlassToggleSwitch` pills (`Normal` / `Pro` and toggles), `RotaryDial` knobs with inline value controls, `CoverGlow` radial ambient color crossfading, borderless full-screen (`F11`), and cascading `Esc` + click-outside drawer dismissal.
+- **Modular 32-Bit Float Audio Engine (`V4.6.1/audio_engine.py`):** Separated DSP and streaming playback from the GUI with dedicated thread locks (`board_lock`, `src_lock`, `vis_lock`), **WASAPI Exclusive** mode (`sd.WasapiSettings(exclusive=True)`) with automatic WASAPI Shared fallback, **`soxr` HQ streaming resampling**, continuous FIFO output buffering, **gapless playback** (background next-track pre-decoding + rate-matched swap), and a live amber/teal **Signal Path Pill**.
+- **Swipeable Page 2 — `Tone, Tempo & Limiter`:** Added dedicated controls for `Bass` (`LowShelfFilter`), `Treble` (`HighShelfFilter`), `Stereo Expand`, `Balance`, WSOLA `Tempo` (`0.5x – 2.0x`), and an adjustable **IEM Safe Hard Limiter** ceiling (`-18.0` to `-0.1 dB`).
+- **One-Click AutoEQ Import & 13 Built-In Presets:** Added `DEFAULT_PRESETS` (13 curated curves with `resample_eq` carryover across 10/31-band modes) plus **Import AutoEQ** parsing Equalizer APO `GraphicEQ:` `.txt` profiles into 31 log bands with automatic anti-clipping preamp and inline preset saving.
+- **ReplayGain & Pitch-Black Music Visualizer:** Added **ReplayGain** (`Off`, `Track`, `Album`) with peak capping across FLAC/OGG/MP3/MP4, plus an optional reactive **48-band FFT spectrum analyzer** with waveform curve and falling peak caps in Settings.
+- **Upgraded Lyrics Card, Media Keys & Quality-of-Life Features:** Added **`.mp4` & `.opus`** playback alongside `.flac`, `.mp3`, `.wav`, `.ogg`, `.m4a`, `.aac`; wrapped multi-line **`LyricsBlossomCard`** with progressive word highlight, blurred inactive lines, and **click-to-seek**; **`Ctrl+F`** instant queue search + track counter; perceptual master volume + fading `VolumePill`; global Windows media keys (`WM_HOTKEY` Play/Pause, Next, Prev, Stop); persistent debounced session restore (last song, position, window geometry); and native Windows taskbar/titlebar icon (`WM_SETICON` & `AppUserModelID`).
+
+#### 🛠️ Bug Fixes & Optimizations
+- **Cross-Mode Preset Continuity:** Fixed preset switching so EQ curves interpolate cleanly via `resample_eq` when toggling between **10-band Normal** and **31-band Pro** modes.
+- **Zero-Clipping Lyrics Layout:** Replaced fixed-line lyrics truncation with `QTextLayout`-based line wrapping inside `LyricsBlossomCard` so long verses never clip vertically.
+- **Smooth Shuffle & Folder Loop Icons:** Fixed Shuffle wrap-around so reaching the end of a queue auto-reshuffles cleanly (avoiding repeating the track that just finished) and added a distinct folder+arrows icon for **Folder Loop**.
+- **Callback Stability & No Early Track Cutoffs:** Decoupled real-time audio rendering behind the FIFO buffer and GUI-polled end-of-stream handling to eliminate callback blocking and premature track cutoffs.
+
+#### 🗑️ Removed / Replaced
+- **Removed CustomTkinter & Tkinter UI (`v3`):** Fully retired `customtkinter` / `tkinter` widgets in favor of **PySide6 (Qt6)**.
+- **Removed Blocking Pop-Up Dialogs (`v3`):** Replaced pop-up input dialogs (`tkinter.simpledialog`) for EQ dB entry and preset naming with smooth in-place `InlineLineEdit` editors.
+- **Removed Single-File Script Layout (`v1 – v3`):** Split playback and DSP out of the main GUI script into [`V4.6.1/audio_engine.py`](V4.6.1/audio_engine.py) alongside [`V4.6.1/playerV4.6.1.py`](V4.6.1/playerV4.6.1.py).
+
+#### How to Install / Run v4.6.1
+- **Option 1 — Easy Windows `.exe` (Recommended for most users):**
+  Download the ready-to-run **`EQ Player.exe`** directly from **[GitHub Releases (`v4.6.1`)](https://github.com/Pokemonarmy360/EQ-Player/releases)** — no Python installation needed!
+- **Option 2 — Run from Python Source:**
+  *(Make sure `playerV4.6.1.py`, `audio_engine.py`, and your `icon.ico` are in the same folder.)*
+```bash
+pip install PySide6 pedalboard sounddevice soundfile numpy mutagen pillow miniaudio soxr
+python V4.6.1/playerV4.6.1.py
+```
+
+---
 
 ### **v3 (`V3/playerV3.py`) — Studio 31-Band EQ, Synced Lyrics, Presets & Ambient UI**
 
