@@ -40,7 +40,7 @@ This is an independent, **solo-created open-source project** built end-to-end by
 - [`V3/playerV3.py`](V3/playerV3.py) — 10/31-band studio EQ, presets, M4A/AAC, seek bar, synced lyrics & ambient glow (`v3`)
 
 <details>
-<summary><b>📦 <code>V4.6.1/</code></b> — PySide6 rewrite, modular audio engine, WASAPI Exclusive, AutoEQ, ReplayGain &amp; visualizer (<code>v4.6.1</code>)</summary>
+<summary><b>📦 <code>V4.6.1/</code></b> — PySide6 rewrite, modular audio engine, WASAPI Exclusive &amp; visualizer (<code>v4.6.1</code>)</summary>
 
 <br />
 
