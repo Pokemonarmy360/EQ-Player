@@ -6,7 +6,7 @@
 A modern, high-resolution **Windows desktop music player and real-time audio equalizer** built with **PySide6 (Qt6)** and a dedicated 32-bit float DSP engine (`audio_engine.py`) for **FLAC, WAV, OGG, Opus, MP3, M4A, AAC, and MP4** playback. Designed as a sleek, liquid-glass **Poweramp-inspired desktop alternative** featuring **WASAPI Exclusive** output, `soxr` HQ streaming resampling, gapless transitions, AutoEQ import, ReplayGain, interactive synced lyrics, and a 48-band pitch-black music visualizer.
 
 > ⚡ **Don't want to mess with Python or `.py` files?**
-> Skip all setup and head straight to the **[Releases (v4.6.1)](https://github.com/Pokemonarmy360/EQ-Player/releases)** page to download the standalone **`EQ Player.exe`** — just double-click and play!
+> Skip all setup and head straight to the **[Releases (V4.6.1)](https://github.com/Pokemonarmy360/EQ-Player/releases/tag/V4.6.1)** page to download the standalone **`EQ Player.exe`** — ready to use right out of the box!
 
 > 🚀 **Tag along & stay tuned!** We're releasing builds milestone by milestone from the early foundation upward—**star** or **watch** this repo to follow along, because even bigger upgrades are already in the works!
 
@@ -72,7 +72,7 @@ This is an independent, **solo-created open-source project** built end-to-end by
 
 #### How to Install / Run v4.6.1
 - **Option 1 — Easy Windows `.exe` (Recommended for most users):**
-  Download the ready-to-run **`EQ Player.exe`** directly from **[GitHub Releases (`v4.6.1`)](https://github.com/Pokemonarmy360/EQ-Player/releases)** — no Python installation needed!
+  Download the ready-to-run **`EQ Player.exe`** directly from **[GitHub Releases (`V4.6.1`)](https://github.com/Pokemonarmy360/EQ-Player/releases/tag/V4.6.1)** — no Python installation needed!
 - **Option 2 — Run from Python Source:**
   *(Make sure `playerV4.6.1.py`, `audio_engine.py`, and your `icon.ico` are in the same folder.)*
 ```bash
