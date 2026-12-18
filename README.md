@@ -22,13 +22,12 @@ This is an independent, **solo-created open-source project** built end-to-end by
 
 ## ✨ Key Features (v4.6.1)
 
-- **🪟 Liquid-Glass PySide6 UI:** Rebuilt from the ground up in Qt6 (`GlassPanel`, custom `GlassToggleSwitch` pills, `RotaryDial` knobs, smooth `CoverGlow` radial ambient crossfades, borderless `F11` full-screen, and cascading `Esc` / click-outside drawer dismissal).
+- **🪟 Liquid-Glass PySide6 UI & Full-Screen Mode (`F11`):** Rebuilt from the ground up in Qt6 (`GlassPanel`, custom `GlassToggleSwitch` pills, `RotaryDial` knobs, smooth `CoverGlow` radial ambient crossfades, **borderless `<kbd>F11</kbd>` full-screen**, and cascading `Esc` / click-outside drawer dismissal).
 - **🔊 Dedicated Audio Engine & WASAPI Exclusive (`audio_engine.py`):** Thread-safe 32-bit float processing with **WASAPI Exclusive** support (automatic WASAPI Shared fallback), **`soxr` HQ streaming resampling**, continuous FIFO output buffering, **gapless track transitions**, and a live **Signal Path Pill** (`amber` / `teal`).
 - **🎛️ Swipeable 10/31-Band Studio EQ + Tone, Tempo & Safety FX:**
   - **Page 1 (Equalizer):** Toggle seamlessly between **10-band Normal** and **31-band Pro (`20 Hz – 20 kHz`)** with **13 built-in presets**, smooth curve carryover across band modes, inline numeric dB editing, and one-click **AutoEQ (`GraphicEQ:` `.txt`)** import.
   - **Page 2 (`Tone, Tempo & Limiter`):** `Bass` & `Treble` shelf filters, `Stereo Expand`, `Balance`, WSOLA `Tempo` (`0.5x – 2.0x`), and an **IEM Safe Hard Limiter** (`-18.0` to `-0.1 dB`).
-- **🎧 ReplayGain & Reactive Visualizer:** `ReplayGain` (`Off` / `Track` / `Album`) with peak protection across FLAC/OGG/MP3/MP4, plus an optional pitch-black **48-band FFT spectrum visualizer** with waveform curve & peak caps.
-- **🎤 Wrapped Synced Lyrics (`LyricsBlossomCard`):** Reads `.lrc` sidecar files and embedded lyrics with multi-line wrapping (zero top/bottom clipping), progressive word highlight, blurred inactive lines, and **click-to-seek** timestamps.
+- **🎧 ReplayGain & Reactive Visualizer:** `ReplayGain` (`Off` / `Track` / `Album`) with peak protection across FLAC/OGG/MP3/MP4, plus an optional pitch-black **48-band FFT spectrum visualizer** with waveform curve & peak caps.\n- **🎤 Wrapped Synced Lyrics (`LyricsBlossomCard`):** Reads `.lrc` sidecar files and embedded lyrics with multi-line wrapping (zero top/bottom clipping), progressive word highlight, blurred inactive lines, and **click-to-seek** timestamps.
 - **⌨️ Queue Search, Global Media Keys & Session Restore:** Expanded format support (`.flac`, `.mp3`, `.wav`, `.ogg`, `.m4a`, `.aac`, `.mp4`, `.opus`), `Ctrl+F` instant queue filter, infinite Shuffle wrap-around + 3-state Loop (including Folder Loop), perceptual master volume (`VolumePill`), global Windows media keys (`Play/Pause`, `Next`, `Prev`, `Stop`), and persistent debounced window/playback session restore.
 
 ---
@@ -70,18 +69,22 @@ This is an independent, **solo-created open-source project** built end-to-end by
 - **Removed Blocking Pop-Up Dialogs (`v3`):** Replaced pop-up input dialogs (`tkinter.simpledialog`) for EQ dB entry and preset naming with smooth in-place `InlineLineEdit` editors.
 - **Removed Single-File Script Layout (`v1 – v3`):** Split playback and DSP out of the main GUI script into [`V4.6.1/audio_engine.py`](V4.6.1/audio_engine.py) alongside [`V4.6.1/playerV4.6.1.py`](V4.6.1/playerV4.6.1.py).
 
-<table>
-  <tr>
-    <td align="center"><img width="270" alt="Screenshot 1" src="https://github.com/user-attachments/assets/711b6946-c28a-40af-a0e0-215d5a1e483a" /></td>
-    <td align="center"><img width="270" alt="Screenshot 2" src="https://github.com/user-attachments/assets/4a80cb0d-5765-408b-a2e1-b26bc45acc9c" /></td>
-    <td align="center"><img width="270" alt="Screenshot 3" src="https://github.com/user-attachments/assets/8be9a86b-3bbc-4f97-96bf-e2c3ceac86b8" /></td>
-  </tr>
-  <tr>
-    <td align="center"><img width="270" alt="Screenshot 4" src="https://github.com/user-attachments/assets/c6c3b01e-baee-438d-928d-a22aa7c0e153" /></td>
-    <td align="center"><img width="270" alt="Screenshot 5" src="https://github.com/user-attachments/assets/0100f58f-0e21-4bc3-a7d9-dbce72d665a5" /></td>
-    <td align="center"><img width="270" alt="Screenshot 6" src="https://github.com/user-attachments/assets/47c5646d-d374-43ec-b36c-550e3755cb5b" /></td>
-  </tr>
-</table>
+#### 📸 Screenshots
+> [!TIP]
+> Press <kbd>F11</kbd> anytime for **Borderless Full-Screen Mode** — looks especially clean in default **Now Playing** and **Pro EQ + Lyrics** views! *(Click any thumbnail below to open it full-size.)*
+
+<p align="center">
+  <img width="32%" alt="Now Playing — Liquid-Glass Player" src="https://github.com/user-attachments/assets/47c5646d-d374-43ec-b36c-550e3755cb5b" />
+  <img width="32%" alt="Pro EQ + Synced Lyrics Split View" src="https://github.com/user-attachments/assets/711b6946-c28a-40af-a0e0-215d5a1e483a" />
+  <img width="32%" alt="31-Band Studio Equalizer & AutoEQ" src="https://github.com/user-attachments/assets/c6c3b01e-baee-438d-928d-a22aa7c0e153" />
+  <br />
+  <img width="32%" alt="Library Queue & Ctrl+F Search" src="https://github.com/user-attachments/assets/8be9a86b-3bbc-4f97-96bf-e2c3ceac86b8" />
+  <img width="32%" alt="Wrapped Synced Lyrics Card" src="https://github.com/user-attachments/assets/0100f58f-0e21-4bc3-a7d9-dbce72d665a5" />
+  <img width="32%" alt="Settings — WASAPI Exclusive, Visualizer & ReplayGain" src="https://github.com/user-attachments/assets/4a80cb0d-5765-408b-a2e1-b26bc45acc9c" />
+</p>
+<p align="center">
+  <sub><b>Top:</b> Now Playing &nbsp;·&nbsp; Pro EQ + Lyrics &nbsp;·&nbsp; 31-Band Studio EQ &nbsp;|&nbsp; <b>Bottom:</b> Queue & Search &nbsp;·&nbsp; Synced Lyrics &nbsp;·&nbsp; Settings</sub>
+</p>
 
 #### How to Install / Run v4.6.1
 - **Option 1 — Easy Windows `.exe` (Recommended for most users):**
@@ -116,6 +119,7 @@ python V4.6.1/playerV4.6.1.py
 - **Removed Separate `Play` & `Pause` Buttons (`v1` & `v2`):** Merged into a unified **`Play` / `Pause`** toggle button (`toggle_play`).
 - **Removed Read-Only Queue Textbox (`v2`):** Replaced V2's non-clickable `CTkTextbox` playlist with an interactive clickable track list (`CTkScrollableFrame`).
 
+#### 📸 Screenshots
 <img width="2560" height="1392" alt="Screenshot 2026-12-15 195759" src="https://github.com/user-attachments/assets/198ed51c-12dd-469b-b89b-6eecd5bf6dbd" />
 
 
