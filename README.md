@@ -27,7 +27,8 @@ This is an independent, **solo-created open-source project** built end-to-end by
 - **🎛️ Swipeable 10/31-Band Studio EQ + Tone, Tempo & Safety FX:**
   - **Page 1 (Equalizer):** Toggle seamlessly between **10-band Normal** and **31-band Pro (`20 Hz – 20 kHz`)** with **13 built-in presets**, smooth curve carryover across band modes, inline numeric dB editing, and one-click **AutoEQ (`GraphicEQ:` `.txt`)** import.
   - **Page 2 (`Tone, Tempo & Limiter`):** `Bass` & `Treble` shelf filters, `Stereo Expand`, `Balance`, WSOLA `Tempo` (`0.5x – 2.0x`), and an **IEM Safe Hard Limiter** (`-18.0` to `-0.1 dB`).
-- **🎧 ReplayGain & Reactive Visualizer:** `ReplayGain` (`Off` / `Track` / `Album`) with peak protection across FLAC/OGG/MP3/MP4, plus an optional pitch-black **48-band FFT spectrum visualizer** with waveform curve & peak caps.\n- **🎤 Wrapped Synced Lyrics (`LyricsBlossomCard`):** Reads `.lrc` sidecar files and embedded lyrics with multi-line wrapping (zero top/bottom clipping), progressive word highlight, blurred inactive lines, and **click-to-seek** timestamps.
+- **🎧 ReplayGain & Reactive Visualizer:** `ReplayGain` (`Off` / `Track` / `Album`) with peak protection across FLAC/OGG/MP3/MP4, plus an optional pitch-black **48-band FFT spectrum visualizer** with waveform curve & peak caps.
+- **🎤 Wrapped Synced Lyrics (`LyricsBlossomCard`):** Reads `.lrc` sidecar files and embedded lyrics with multi-line wrapping (zero top/bottom clipping), progressive word highlight, blurred inactive lines, and **click-to-seek** timestamps.
 - **⌨️ Queue Search, Global Media Keys & Session Restore:** Expanded format support (`.flac`, `.mp3`, `.wav`, `.ogg`, `.m4a`, `.aac`, `.mp4`, `.opus`), `Ctrl+F` instant queue filter, infinite Shuffle wrap-around + 3-state Loop (including Folder Loop), perceptual master volume (`VolumePill`), global Windows media keys (`Play/Pause`, `Next`, `Prev`, `Stop`), and persistent debounced window/playback session restore.
 
 ---
