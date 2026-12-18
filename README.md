@@ -38,9 +38,19 @@ This is an independent, **solo-created open-source project** built end-to-end by
 - [`V1/playerV1.py`](V1/playerV1.py) — Base 10-band FLAC player (`v1`)
 - [`V2/playerV2.py`](V2/playerV2.py) — 20-band multi-format player with queue, artwork & device selector (`v2`)
 - [`V3/playerV3.py`](V3/playerV3.py) — 10/31-band studio EQ, presets, M4A/AAC, seek bar, synced lyrics & ambient glow (`v3`)
-- [`V4.6.1/playerV4.6.1.py`](V4.6.1/playerV4.6.1.py) — Full PySide6 liquid-glass rewrite, AutoEQ, ReplayGain, visualizer, media keys & session restore (`v4.6.1`)
-- [`V4.6.1/audio_engine.py`](V4.6.1/audio_engine.py) — Modular 32-bit float audio engine, WASAPI Exclusive, `soxr` HQ resampler, DSP FX & gapless transition module
-- [`V4.6.1/version_info.txt`](V4.6.1/version_info.txt) — Windows executable metadata for PyInstaller `.exe` builds
+
+<details>
+<summary><b>📦 <code>V4.6.1/</code></b> — PySide6 liquid-glass rewrite, modular audio engine, WASAPI Exclusive, AutoEQ, ReplayGain &amp; visualizer (<code>v4.6.1</code>)</summary>
+
+<br />
+
+| File | Description |
+| :--- | :--- |
+| [`V4.6.1/playerV4.6.1.py`](V4.6.1/playerV4.6.1.py) | Full PySide6 liquid-glass UI, AutoEQ import, ReplayGain, visualizer, synced lyrics, media keys &amp; session restore |
+| [`V4.6.1/audio_engine.py`](V4.6.1/audio_engine.py) | Modular 32-bit float audio engine, WASAPI Exclusive, `soxr` HQ resampler, DSP FX &amp; gapless transition module |
+| [`V4.6.1/version_info.txt`](V4.6.1/version_info.txt) | Windows executable metadata for PyInstaller `.exe` builds |
+
+</details>
 
 ---
 
