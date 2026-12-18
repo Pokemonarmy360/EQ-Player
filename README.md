@@ -109,25 +109,30 @@ python V4.6.1/playerV4.6.1.py
 
 ---
 
-### 📜 Previous Releases *(Click to Expand)*
+### **v3 (`V3/playerV3.py`) — Studio 31-Band EQ, Synced Lyrics, Presets & Ambient UI**
 
-<details>
-<summary><b>📦 v3 (<code>V3/playerV3.py</code>)</b> — Studio 31-Band EQ, Synced Lyrics, Presets &amp; Ambient UI</summary>
+#### ✨ New Features Added
+- Added **Dual-Mode Equalizer**: switch between **10-band Normal (`Q = 1.4`)** and **31-band Studio Advanced (`20 Hz – 20 kHz`, `Q = 4.3`)**, plus click-to-type exact dB values on any slider.
+- Added **EQ Presets**: built-in `Bass boost`, `Treble boost`, and `Vocal` curves plus **Save as new preset** and **Delete**.
+- Added **M4A & AAC playback** via `miniaudio` fallback decoder (`Source` class) alongside `.flac`, `.mp3`, `.wav`, and `.ogg`.
+- Added an interactive **Seek Bar** (`on_seek_drag` / `on_seek_release`) with live `0:00` current & total duration labels.
+- Added a collapsible **Synced Timed Lyrics Panel** (`♫` button) supporting `.lrc` sidecar files and embedded `USLT` / `syncedlyrics` / `©lyr` tags.
+- Added **Ambient Cover Glow & Blurred Album Backdrop** (`Pillow` + `numpy` `dominant_color`).
+- Added **Live Output Device Switching** (`switch_device`) keeping your exact song position, plus persistent `settings.json` saving EQ, mode, presets, folder, shuffle, and device.
 
-<br />
+#### 🛠️ Bug Fixes & Optimizations
+- Fixed **Shuffle** rebuild (`rebuild_order`) so toggling shuffle mid-playback keeps the active song at index `0` instead of resetting the queue.
+- Added graceful error handling in `play_current()` so corrupted or unsupported files show an inline message instead of crashing.
+- Optimized progress/lyrics UI tick to `250 ms` (4 Hz) for minimal CPU usage.
 
-| Area | Change Summary |
-| :--- | :--- |
-| ✨ **Dual-Mode EQ** | Added switchable **10-band Normal (`Q = 1.4`)** & **31-band Studio (`20 Hz – 20 kHz`, `Q = 4.3`)** + click-to-type exact dB values |
-| ✨ **EQ Presets** | Added built-in `Bass boost`, `Treble boost`, and `Vocal` presets + **Save / Delete** |
-| ✨ **M4A & AAC Support** | Added `miniaudio` fallback decoder (`Source` class) alongside `.flac`, `.mp3`, `.wav`, `.ogg` |
-| ✨ **Seek Bar & Lyrics** | Added interactive Seek Bar + collapsible **Synced Timed Lyrics Panel** (`♫`) for `.lrc` & embedded tags (`USLT` / `syncedlyrics` / `©lyr`) |
-| ✨ **Ambient UI & Device Switch** | Added `CoverGlow` + blurred backdrop (`Pillow` / `numpy`), live `switch_device` keeping position, and `settings.json` persistence |
-| 🛠️ **Bug Fixes & Speed** | Fixed Shuffle `rebuild_order` mid-playback, inline `play_current()` error handling, and `250 ms` (4 Hz) UI tick optimization |
-| 🗑️ **Removed / Replaced** | Replaced V2's fixed 20-band EQ (`Q = 2.0`), separate `Play`/`Pause` buttons, and read-only `CTkTextbox` queue |
+#### 🗑️ Removed / Replaced
+- **Removed 20-Band Fixed EQ (`v2`):** Replaced V2's fixed 20-band layout (`Q = 2.0`) with the switchable **10-Band Normal / 31-Band Studio** EQ.
+- **Removed Separate `Play` & `Pause` Buttons (`v1` & `v2`):** Merged into a unified **`Play` / `Pause`** toggle button (`toggle_play`).
+- **Removed Read-Only Queue Textbox (`v2`):** Replaced V2's non-clickable `CTkTextbox` playlist with an interactive clickable track list (`CTkScrollableFrame`).
 
 #### 📸 Screenshots
 <img width="2560" height="1392" alt="Screenshot 2026-12-15 195759" src="https://github.com/user-attachments/assets/198ed51c-12dd-469b-b89b-6eecd5bf6dbd" />
+
 
 #### How to Install v3
 ```bash
@@ -135,20 +140,21 @@ pip install numpy sounddevice soundfile customtkinter pillow mutagen pedalboard 
 python V3/playerV3.py
 ```
 
-</details>
+---
 
-<details>
-<summary><b>📦 v2 (<code>V2/playerV2.py</code>)</b> — Multi-Format, 20-Band EQ &amp; Queue Update</summary>
+### **v2 (`V2/playerV2.py`) — Multi-Format, 20-Band EQ & Queue Update**
+**New Features Added:**
+- Expanded the equalizer from 10 bands (`Q = 1.0`) to **20 log-scale bands** (`31 Hz` – `19 kHz`, `Q = 2.0`) plus Preamp.
+- Added support for **`.mp3`, `.wav`, and `.ogg`** files alongside `.flac`.
+- Added **`mutagen` + `Pillow`** tag reading (Title, Artist, Album) and `140×140` embedded album art display.
+- Added multi-file queue (`Add Songs`), recursive folder loading (`Open Folder`), `Clear`, `Prev` / `Next` controls, live playlist view, and `Shuffle` mode.
+- Added an **Output Device** selector listing all available audio endpoints and host APIs.
+- Redesigned UI (`1100×660`) with dark card layout and `#1DB9C3` accent styling.
 
-<br />
-
-| Area | Change Summary |
-| :--- | :--- |
-| ✨ **20-Band Log EQ** | Expanded from 10 bands (`Q = 1.0`) to **20 log-scale bands** (`31 Hz – 19 kHz`, `Q = 2.0`) + Preamp |
-| ✨ **Multi-Format & Art** | Added **`.mp3`, `.wav`, `.ogg`** alongside `.flac`, plus `mutagen` + `Pillow` tags & `140×140` embedded album art |
-| ✨ **Queue & Audio Device** | Added multi-file queue (`Add Songs`), `Open Folder`, `Clear`, `Prev`/`Next`, `Shuffle`, and live Output Device selector |
-| ✨ **UI Redesign** | Dark card layout (`1100×660`) with `#1DB9C3` accent styling |
-| 🛠️ **Bug Fixes & Speed** | Fixed track-end auto-advance via `self.after(0, self.next_track)`, increased callback `BLOCK` (`2048 → 4096`), fixed vertical slider direction & dB formatting |
+**Bug Fixes & Optimizations:**
+- Fixed track-end auto-advance by safely dispatching `finished_callback` (`on_end`) back to the GUI main loop via `self.after(0, self.next_track)`.
+- Increased audio callback `BLOCK` size from `2048` to `4096` frames to reduce CPU load on older processors.
+- Fixed vertical EQ slider direction (`from_=-12, to=12`) and compact dB readout formatting.
 
 #### How to Install v2
 ```bash
@@ -156,26 +162,19 @@ pip install sounddevice soundfile customtkinter pillow mutagen pedalboard
 python V2/playerV2.py
 ```
 
-</details>
+---
 
-<details>
-<summary><b>📦 v1 (<code>V1/playerV1.py</code>)</b> — Base Release (FLAC Player + 10-Band EQ)</summary>
-
-<br />
-
-| Feature | Description |
-| :--- | :--- |
-| ✨ **FLAC Playback** | Initial standalone `.flac` loader and real-time audio output streaming (`soundfile` + `sounddevice`) |
-| ✨ **10-Band EQ & Limiter** | 10-band peak equalizer (`31 Hz – 16 kHz`), preamp gain control, and `-1.0 dB` limiter (`pedalboard`) |
-| ✨ **Desktop UI** | Dark-mode interface with `Browse FLAC`, `Play`, `Pause`, and `Reset EQ` (`customtkinter`) |
+### **v1 (`V1/playerV1.py`) — Base Release**
+- Initial standalone release (`FLAC Player + 10-Band EQ`).
+- Added `.flac` file loading and real-time audio output streaming (`soundfile` + `sounddevice`).
+- Added 10-band peak equalizer (`31 Hz` – `16 kHz`), preamp gain control, and `-1.0 dB` limiter (`pedalboard`).
+- Built dark-mode desktop interface with `Browse FLAC`, `Play`, `Pause`, and `Reset EQ` controls (`customtkinter`).
 
 #### How to Install v1
 ```bash
 pip install numpy sounddevice soundfile customtkinter pedalboard
 python V1/playerV1.py
 ```
-
-</details>
 
 ---
 
