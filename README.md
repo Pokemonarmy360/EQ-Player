@@ -182,9 +182,9 @@ python V1/playerV1.py
 
 - **Solo Creator:** [@Pokemonarmy360](https://github.com/Pokemonarmy360) — Concept, design, testing, and development.
 - **AI Tools Used:**
-  - **Google Antigravity** ([Google on GitHub](https://github.com/google)) — Main Coding Agent
-  - **Anthropic Claude Code** ([Claude Code on GitHub](https://github.com/anthropics/claude-code)) — Project Management & Organization *(Free tier)*
-  - **Google Gemini** ([Google Gemini on GitHub](https://github.com/google-gemini)) — Creative AI
+  - **Google Antigravity** *(Paid)* ([Google on GitHub](https://github.com/google)) — Primary agentic coding environment
+  - **Anthropic Claude** *(Web, Free tier)* — Project management, planning & architectural guidance
+  - **Google Gemini** *(Free tier)* — Brainstorming & creative assistance
 
 ---
 
