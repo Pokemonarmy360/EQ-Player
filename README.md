@@ -192,9 +192,7 @@ python V1/playerV1.py
 
 Want to help out, test builds, share feedback, or support this project? Connect directly:
 
-[![GitHub](https://img.shields.io/badge/GitHub-Pokemonarmy360-181717?style=for-the-badge&logo=github)](https://github.com/Pokemonarmy360)
-[![Instagram](https://img.shields.io/badge/Instagram-Pokemonarmy360-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/pokemonarmy360/)
-[![Discord](https://img.shields.io/badge/Discord-Pokemonarmy360%20Server-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/gxNmbHDCXB)
+[![GitHub](https://img.shields.io/badge/GitHub-Pokemonarmy360-%23121011.svg?style=flat&logo=github&logoColor=white)](https://github.com/Pokemonarmy360) [![Instagram](https://img.shields.io/badge/Instagram-Pokemonarmy360-%23E4405F.svg?style=flat&logo=instagram&logoColor=white)](https://www.instagram.com/pokemonarmy360/) [![Discord](https://img.shields.io/badge/Discord-Pokemonarmy360%20Server-%235865F2.svg?style=flat&logo=discord&logoColor=white)](https://discord.gg/gxNmbHDCXB)
 
 - 🐙 **GitHub:** [@Pokemonarmy360](https://github.com/Pokemonarmy360)
 - 📸 **Instagram:** [Pokemonarmy360](https://www.instagram.com/pokemonarmy360/)
