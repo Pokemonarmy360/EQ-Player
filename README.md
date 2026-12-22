@@ -3,10 +3,10 @@
 
 # 🎧 EQ Player — Windows Lossless Audio Player & 31-Band Studio Equalizer
 
-A modern, high-resolution **Windows desktop music player and real-time audio equalizer** built with **PySide6 (Qt6)** and a dedicated 32-bit float DSP engine (`audio_engine.py`) for **FLAC, WAV, OGG, Opus, MP3, M4A, AAC, and MP4** playback. Designed as a sleek, liquid-glass **Poweramp-inspired desktop alternative** featuring **WASAPI Exclusive** output, `soxr` HQ streaming resampling, gapless transitions, AutoEQ import, ReplayGain, interactive synced lyrics, and a 48-band pitch-black music visualizer.
+A modern, high-resolution **Windows desktop music player and real-time audio equalizer** built with **PySide6 (Qt6)** and a lock-free 32-bit float DSP engine (`audio_engine.py`) for **FLAC, WAV, OGG, Opus, MP3, M4A, AAC, and MP4** playback. Designed as a sleek, liquid-glass **Poweramp-inspired desktop alternative** featuring **WASAPI Exclusive** output, `soxr` HQ streaming resampling, **SQLite library browsing**, **5 themes** with cover-adaptive accents, **parametric & GraphicEQ AutoEQ** import, ReplayGain, in-app diagnostics, interactive synced lyrics, and a 48-band pitch-black music visualizer.
 
 > ⚡ **Don't want to mess with Python or `.py` files?**
-> Skip all setup and head straight to the **[Releases (V4.6.1)](https://github.com/Pokemonarmy360/EQ-Player/releases/tag/V4.6.1)** page to download the standalone **`EQ Player.exe`** — ready to use right out of the box!
+> Skip all setup and head straight to the **[Releases (V5.0.0)](https://github.com/Pokemonarmy360/EQ-Player/releases/tag/V5.0.0)** page to download the standalone **`EQPlayer.exe`** — ready to use right out of the box!
 
 > 🚀 **Tag along & stay tuned!** We're releasing builds milestone by milestone from the early foundation upward—**star** or **watch** this repo to follow along, because even bigger upgrades are already in the works!
 
@@ -20,16 +20,16 @@ This is an independent, **solo-created open-source project** built end-to-end by
 
 ---
 
-## ✨ Key Features (v4.6.1)
+## ✨ Key Features (v5.0.0)
 
-- **🪟 Liquid-Glass PySide6 UI & Full-Screen Mode (`F11`):** Rebuilt from the ground up in Qt6 (`GlassPanel`, custom `GlassToggleSwitch` pills, `RotaryDial` knobs, smooth `CoverGlow` radial ambient crossfades, **borderless `<kbd>F11</kbd>` full-screen**, and cascading `Esc` / click-outside drawer dismissal).
-- **🔊 Dedicated Audio Engine & WASAPI Exclusive (`audio_engine.py`):** Thread-safe 32-bit float processing with **WASAPI Exclusive** support (automatic WASAPI Shared fallback), **`soxr` HQ streaming resampling**, continuous FIFO output buffering, **gapless track transitions**, and a live **Signal Path Pill** (`amber` / `teal`).
-- **🎛️ Swipeable 10/31-Band Studio EQ + Tone, Tempo & Safety FX:**
-  - **Page 1 (Equalizer):** Toggle seamlessly between **10-band Normal** and **31-band Pro (`20 Hz – 20 kHz`)** with **13 built-in presets**, smooth curve carryover across band modes, inline numeric dB editing, and one-click **AutoEQ (`GraphicEQ:` `.txt`)** import.
+- **🎨 5 Themes, Adaptive Accents & Liquid-Glass Launch Splash (`theme.py`):** Choose between **Black Glass**, **White Glass**, **Black Neon Green**, **Black Neon Orange**, and **Low (Performance)** — complete with WCAG contrast-checked cover-adaptive accents, animated crossfades, a futuristic **`LiquidGlassSplash`** launch screen, responsive **Vertical / Split Stage** auto-layout, and borderless **`<kbd>F11</kbd>`** full-screen mode.
+- **🔊 Lock-Free Ring-Buffer Audio Engine & WASAPI Exclusive (`audio_engine.py`):** Producer thread + lock-free **SPSC ring buffer** with zero callback locks/allocations, offline **WASAPI Exclusive** rate/dtype probing, **Follow Track Rate** (clock-family matched) & **Fixed Output Rate** modes, **`soxr` HQ resampling**, **TPDF dither** for `int16`, smooth fade-in/out transitions, **gapless playback**, USB port-prefix fuzzy device matching, and DAC unplug detection.
+- **🗂️ SQLite Music Library & Artist Portraits (`library_db.py`):** Multi-folder persistent library with low-priority background indexing (`LibraryIndexer` yields during audio underruns), virtualized **`QListView`** browsing across **Folders**, **All Songs**, **Artists**, **Albums**, and **Composers**, strict `;` multi-tag splitting, and optional **Deezer** (with Wikipedia fallback) artist portraits cached locally.
+- **🎛️ Swipeable 10/31-Band Studio EQ + Parametric AutoEQ & Safety FX:**
+  - **Page 1 (Equalizer):** Toggle seamlessly between **10-band Normal** and **31-band Pro (`20 Hz – 20 kHz`)** with **13 built-in presets**, smooth curve carryover across modes, inline numeric dB editing, and upgraded **AutoEQ import** supporting both Equalizer APO **`GraphicEQ:`** and **Parametric (`PK`, `LS`, `HS`, `LSC`, `HSC`)** files fitted via least-squares biquad optimization.
   - **Page 2 (`Tone, Tempo & Limiter`):** `Bass` & `Treble` shelf filters, `Stereo Expand`, `Balance`, WSOLA `Tempo` (`0.5x – 2.0x`), and an **IEM Safe Hard Limiter** (`-18.0` to `-0.1 dB`).
-- **🎧 ReplayGain & Reactive Visualizer:** `ReplayGain` (`Off` / `Track` / `Album`) with peak protection across FLAC/OGG/MP3/MP4, plus an optional pitch-black **48-band FFT spectrum visualizer** with waveform curve & peak caps.
-- **🎤 Wrapped Synced Lyrics (`LyricsBlossomCard`):** Reads `.lrc` sidecar files and embedded lyrics with multi-line wrapping (zero top/bottom clipping), progressive word highlight, blurred inactive lines, and **click-to-seek** timestamps.
-- **⌨️ Queue Search, Global Media Keys & Session Restore:** Expanded format support (`.flac`, `.mp3`, `.wav`, `.ogg`, `.m4a`, `.aac`, `.mp4`, `.opus`), `Ctrl+F` instant queue filter, infinite Shuffle wrap-around + 3-state Loop (including Folder Loop), perceptual master volume (`VolumePill`), global Windows media keys (`Play/Pause`, `Next`, `Prev`, `Stop`), and persistent debounced window/playback session restore.
+- **🩺 In-App Diagnostics Scanner & Privacy-Sanitized Logging (`diagnostics.py`):** Animated **`DiagnosticsOverlay`** showing plain-English health cards (Output Stream, Buffer Stability, Resampler Engine, DSP & Safety), plus **`Copy Advanced Results`** for a sanitized technical report (usernames/paths redacted), rotating `app.log`, and `faulthandler` `crash.log`.
+- **🎧 ReplayGain, Visualizer & Synced Lyrics:** `ReplayGain` (`Off` / `Track` / `Album`) with peak protection, pitch-black **48-band FFT spectrum visualizer** (auto dark override on `White Glass`), wrapped **`LyricsBlossomCard`** with click-to-seek, `Ctrl+F` instant search, infinite Shuffle + Folder Loop, global Windows media keys, and persistent session restore.
 
 ---
 
@@ -52,14 +52,70 @@ This is an independent, **solo-created open-source project** built end-to-end by
 
 </details>
 
+<details>
+<summary><b>📦 <code>V5.0.0/</code></b> — SQLite library, lock-free SPSC engine, 5 themes, Parametric AutoEQ &amp; diagnostics (<code>v5.0.0</code>)</summary>
+
+<br />
+
+| File | Description |
+| :--- | :--- |
+| [`V5.0.0/playerV5_0.py`](V5.0.0/playerV5_0.py) | Main PySide6 app, virtualized library UI, 5-theme stage, splash screen, AutoEQ least-squares fitter &amp; diagnostics overlay |
+| [`V5.0.0/audio_engine.py`](V5.0.0/audio_engine.py) | Lock-free SPSC ring-buffer engine, producer thread, WASAPI probe/ladder, TPDF dither &amp; gapless rate reopen |
+| [`V5.0.0/library_db.py`](V5.0.0/library_db.py) | SQLite WAL music database, low-priority background indexer &amp; optional Deezer/Wikipedia artist photo cache |
+| [`V5.0.0/diagnostics.py`](V5.0.0/diagnostics.py) | Rotating log setup, `faulthandler` crash logger &amp; privacy-sanitized diagnostics report generator |
+| [`V5.0.0/theme.py`](V5.0.0/theme.py) | Theme definitions (5 themes), WCAG contrast-checked adaptive accents &amp; stylesheet builder |
+| [`V5.0.0/requirements.txt`](V5.0.0/requirements.txt) | Python dependency list for source builds |
+| [`V5.0.0/icon.ico`](V5.0.0/icon.ico) | Multi-resolution Windows app &amp; `.exe` icon |
+| [`V5.0.0/version_info.txt`](V5.0.0/version_info.txt) | Windows executable metadata (`5.0.0.0`) |
+
+</details>
+
 ---
 
 ## 📦 Versions
 
-### **v4.6.1 (`V4.6.1/`) — PySide6 Liquid-Glass Rewrite, Dedicated Audio Engine, WASAPI Exclusive, AutoEQ & Visualizer**
+<p align="center">
+  <img src="V5.0.0/eq_player_v5_slim_banner.png" alt="What's New in V5.0" width="100%" />
+</p>
 
-> 📝 **Note on Missing Intermediate Versions (`v4.0` – `v4.6.0`):**
-> *Sorry for the big jump from `v3` straight to `v4.6.1`!* During the transition from `customtkinter` to `PySide6`, development moved super fast with heavy back-to-back local rewrites and bug-hunting sessions—unfortunately, those intermediate `v4.x` builds were overwritten locally before getting backed up cleanly. Rather than faking partial snapshots, **`v4.6.1`** picks up cleanly where everything stabilized!
+### **v5.0.0 (`V5.0.0/`) — Lock-Free SPSC Audio Engine, SQLite Music Library, 5 Themes, Parametric AutoEQ & Diagnostics**
+
+#### ✨ New Features Added
+- **SQLite Music Library & Virtualized Browser (`V5.0.0/library_db.py`):** Persistent WAL-mode database (`library.db`) supporting **multiple folders + individual Added Songs**, incremental background scanning (`LibraryIndexer`), and fast virtualized `QListView` tabs for **Folders**, **All Songs**, **Artists**, **Albums**, and **Composers**. Splits multi-artist/composer tags strictly on `;` / NUL (never breaking names with `&`, commas, or slashes) and preserves unplugged folders safely.
+- **Optional Online Artist Portraits (Deezer):** Off-by-default toggle in Settings fetches artist portraits via the Deezer API (with Wikimedia/Wikipedia REST fallback), rate-limited and cached locally with positive/negative TTLs and monogram placeholders.
+- **5 Themes, Adaptive Accents & Splash Screen (`V5.0.0/theme.py`):** Added **Black Glass**, **White Glass**, **Black Neon Green**, **Black Neon Orange**, and **Low (Performance)** (20 FPS cap, flat surfaces, minimal CPU) with WCAG contrast-checked adaptive colors derived from album art, plus **`LiquidGlassSplash`** synced to your chosen theme.
+- **In-App Diagnostics Overlay & Crash Logging (`V5.0.0/diagnostics.py`):** Added a frosted **Diagnostics** panel with an animated scan ring, 4 plain-English status cards (`Output Stream`, `Buffer Stability`, `Resampler Engine`, `DSP & Safety`), one-click **`Copy Advanced Results`** (sanitized with paths/usernames stripped), rotating `app.log`, and `faulthandler` `crash.log`.
+- **Upgraded Audio Engine Controls (`V5.0.0/audio_engine.py`):** Added **Sample Rate Policy** (`Follow Track Rate` with clock-family matching vs. `Fixed Output Rate` with probed rates), **Refresh Devices** button, first-time **WASAPI Exclusive ear-protection** (auto-caps volume to `25%` on first enable per device), **TPDF dither** when outputting `int16`, and 5.1/7.1 surround-to-stereo downmix.
+- **Parametric & GraphicEQ AutoEQ Fitting:** Extended AutoEQ import to support Equalizer APO **Parametric (`PK`, `LS`, `HS`, `LSC`, `HSC`)** and **`GraphicEQ:`** `.txt` profiles, fitting onto the 31 Pro bands via exact Audio EQ Cookbook biquad magnitude curves + ridge-regularized least-squares optimization with max fit error reporting.
+- **Responsive Stage Layout & Built-In `--layout-test`:** Auto-switches smoothly between **Vertical** and **Split** layouts with hysteresis across laptop/monitor sizes (and visualizer/lyrics/drawer combinations) so controls never clip or overlap.
+
+#### 🛠️ Bug Fixes & Optimizations
+- **Zero-Lock Real-Time Audio Callback:** Replaced locked DSP processing inside the PortAudio callback with a dedicated producer thread + **SPSC ring buffer**, smooth fade-in/out ramps, adaptive pre-buffer (`150 – 500 ms` auto-raise on underrun), and DAC unplug detection.
+- **Smarter Device Persistence:** Added USB port-prefix normalization (ignoring `'2- '` prefixes) and fuzzy matching so reconnecting a USB DAC to a different port still restores your saved device.
+- **Safe Offline WASAPI Probing:** Deferred exclusive rate/dtype probing to a background thread after window launch and blocked probing while a stream is open on that device.
+- **No Unwanted Device Hijacking:** When an explicit WASAPI Exclusive device fails or falls back, the engine stays on the **same selected endpoint** in Shared mode instead of jumping to laptop speakers.
+- **White Glass + Visualizer Readability:** Automatically switches the stage to dark text/chrome (`vis_override`) while the pitch-black music visualizer is active on **White Glass**.
+- **Low-Priority Background Indexing:** `LibraryIndexer`, `ThumbManager`, and `ArtistPhotoFetcher` run at lowered Windows thread priorities and pause indexing whenever audio underruns occur.
+
+#### 🗑️ Removed / Replaced
+- **Removed Blocking Audio Callback DSP (`v4.6.1`):** Replaced direct callback-side `pedalboard` processing and lock contention with the lock-free producer + SPSC ring-buffer architecture.
+- **Removed Flat Single-Folder Track List (`v4.6.1`):** Replaced single-folder queue storage with the multi-folder **SQLite** library and virtualized `QListView` (`Folders`, `All Songs`, `Artists`, `Albums`, `Composers`).
+- **Removed Clipboard-Only Diagnostics (`v4.6.1`):** Replaced raw text-only copy with the in-app **`DiagnosticsOverlay`** (keeping full sanitized technical copy inside **`Copy Advanced Results`**).
+- **Removed Hard-Coded Single Dark Palette (`v4.6.1`):** Extracted styling into [`V5.0.0/theme.py`](V5.0.0/theme.py) powering all 5 themes.
+
+#### How to Install / Run v5.0.0
+- **Option 1 — Easy Windows `.exe` (Recommended for most users):**
+  Download the ready-to-run **`EQPlayer.exe`** directly from **[GitHub Releases (`V5.0.0`)](https://github.com/Pokemonarmy360/EQ-Player/releases/tag/V5.0.0)** — no Python installation needed!
+- **Option 2 — Run from Python Source:**
+  *(Make sure all files inside `V5.0.0/` stay together in the same folder.)*
+```bash
+pip install -r V5.0.0/requirements.txt
+python V5.0.0/playerV5_0.py
+```
+
+---
+
+### **v4.6.1 (`V4.6.1/`) — PySide6 Liquid-Glass Rewrite, Dedicated Audio Engine, WASAPI Exclusive, AutoEQ & Visualizer**
 
 #### ✨ New Features Added
 - **Complete PySide6 (Qt6) Liquid-Glass UI Rewrite:** Replaced `customtkinter` with translucent `GlassPanel` overlays, animated `GlassToggleSwitch` pills (`Normal` / `Pro` and toggles), `RotaryDial` knobs with inline value controls, `CoverGlow` radial ambient color crossfading, borderless full-screen (`F11`), and cascading `Esc` + click-outside drawer dismissal.
