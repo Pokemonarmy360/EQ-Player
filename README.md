@@ -75,7 +75,7 @@ This is an independent, **solo-created open-source project** built end-to-end by
 ## 📦 Versions
 
 <p align="center">
-  <img src="V5.0.0/eq_player_v5_slim_banner.png" alt="What's New in V5.0" width="100%" />
+  <img src="https://github.com/user-attachments/assets/da0344cd-8b2d-43ed-8627-7f314a61808d" alt="What's New in V5.0" width="100%" />
 </p>
 
 ### **v5.0.0 (`V5.0.0/`) — Lock-Free SPSC Audio Engine, SQLite Music Library, 5 Themes, Parametric AutoEQ & Diagnostics**
@@ -115,7 +115,14 @@ python V5.0.0/playerV5_0.py
 
 ---
 
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/f5219192-f2dc-492b-a8ca-0d89f83472ca" alt="What's New in V4.6.1" width="100%" />
+</p>
+
 ### **v4.6.1 (`V4.6.1/`) — PySide6 Liquid-Glass Rewrite, Dedicated Audio Engine, WASAPI Exclusive, AutoEQ & Visualizer**
+
+> 📝 **Note on Missing Intermediate Versions (`v4.0` – `v4.6.0`):**
+> *Sorry for the big jump from `v3` straight to `v4.6.1`!* During the transition from `customtkinter` to `PySide6`, development moved super fast with heavy back-to-back local rewrites and bug-hunting sessions—unfortunately, those intermediate `v4.x` builds were overwritten locally before getting backed up cleanly. Rather than faking partial snapshots, **`v4.6.1`** picks up cleanly where everything stabilized!
 
 #### ✨ New Features Added
 - **Complete PySide6 (Qt6) Liquid-Glass UI Rewrite:** Replaced `customtkinter` with translucent `GlassPanel` overlays, animated `GlassToggleSwitch` pills (`Normal` / `Pro` and toggles), `RotaryDial` knobs with inline value controls, `CoverGlow` radial ambient color crossfading, borderless full-screen (`F11`), and cascading `Esc` + click-outside drawer dismissal.
