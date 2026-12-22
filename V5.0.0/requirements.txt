@@ -1,3 +1,4 @@
+# EQ Player V5.0.0 dependencies
 PySide6>=6.7.0
 pedalboard>=0.9.10
 sounddevice>=0.4.6
