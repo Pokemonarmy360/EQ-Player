@@ -115,6 +115,10 @@ python V5.0.0/playerV5_0.py
 
 ---
 
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/f5219192-f2dc-492b-a8ca-0d89f83472ca" alt="What's New in V5.0" width="100%" />
+</p>
+
 ### **v4.6.1 (`V4.6.1/`) — PySide6 Liquid-Glass Rewrite, Dedicated Audio Engine, WASAPI Exclusive, AutoEQ & Visualizer**
 
 #### ✨ New Features Added
