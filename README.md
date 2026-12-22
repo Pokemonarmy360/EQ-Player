@@ -75,7 +75,7 @@ This is an independent, **solo-created open-source project** built end-to-end by
 ## 📦 Versions
 
 <p align="center">
-  <img src="V5.0.0/eq_player_v5_slim_banner.png" alt="What's New in V5.0" width="100%" />
+  <img src="https://github.com/user-attachments/assets/da0344cd-8b2d-43ed-8627-7f314a61808d" alt="What's New in V5.0" width="100%" />
 </p>
 
 ### **v5.0.0 (`V5.0.0/`) — Lock-Free SPSC Audio Engine, SQLite Music Library, 5 Themes, Parametric AutoEQ & Diagnostics**
