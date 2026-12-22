@@ -6,7 +6,7 @@
 A modern, high-resolution **Windows desktop music player and real-time audio equalizer** built with **PySide6 (Qt6)** and a lock-free 32-bit float DSP engine (`audio_engine.py`) for **FLAC, WAV, OGG, Opus, MP3, M4A, AAC, and MP4** playback. Designed as a sleek, liquid-glass **Poweramp-inspired desktop alternative** featuring **WASAPI Exclusive** output, `soxr` HQ streaming resampling, **SQLite library browsing**, **5 themes** with cover-adaptive accents, **parametric & GraphicEQ AutoEQ** import, ReplayGain, in-app diagnostics, interactive synced lyrics, and a 48-band pitch-black music visualizer.
 
 > ⚡ **Don't want to mess with Python or `.py` files?**
-> Skip all setup and head straight to the **[Releases (V5.0.0)](https://github.com/Pokemonarmy360/EQ-Player/releases/tag/V5.0.0)** page to download the standalone **`EQPlayer.exe`** — ready to use right out of the box!
+> Skip all setup and head straight to the **[Releases (V5.0.0)](https://github.com/Pokemonarmy360/EQ-Player/releases/tag/V5)** page to download the standalone **`EQPlayer.exe`** — ready to use right out of the box!
 
 > 🚀 **Tag along & stay tuned!** We're releasing builds milestone by milestone from the early foundation upward—**star** or **watch** this repo to follow along, because even bigger upgrades are already in the works!
 
@@ -75,7 +75,7 @@ This is an independent, **solo-created open-source project** built end-to-end by
 ## 📦 Versions
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/da0344cd-8b2d-43ed-8627-7f314a61808d" alt="What's New in V5.0" width="100%" />
+  <img src="V5.0.0/eq_player_v5_slim_banner.png" alt="What's New in V5.0" width="100%" />
 </p>
 
 ### **v5.0.0 (`V5.0.0/`) — Lock-Free SPSC Audio Engine, SQLite Music Library, 5 Themes, Parametric AutoEQ & Diagnostics**
@@ -105,7 +105,7 @@ This is an independent, **solo-created open-source project** built end-to-end by
 
 #### How to Install / Run v5.0.0
 - **Option 1 — Easy Windows `.exe` (Recommended for most users):**
-  Download the ready-to-run **`EQPlayer.exe`** directly from **[GitHub Releases (`V5.0.0`)](https://github.com/Pokemonarmy360/EQ-Player/releases/tag/V5.0.0)** — no Python installation needed!
+  Download the ready-to-run **`EQPlayer.exe`** directly from **[GitHub Releases (`V5.0.0`)](https://github.com/Pokemonarmy360/EQ-Player/releases/tag/V5)** — no Python installation needed!
 - **Option 2 — Run from Python Source:**
   *(Make sure all files inside `V5.0.0/` stay together in the same folder.)*
 ```bash
@@ -114,10 +114,6 @@ python V5.0.0/playerV5_0.py
 ```
 
 ---
-
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/f5219192-f2dc-492b-a8ca-0d89f83472ca" alt="What's New in V5.0" width="100%" />
-</p>
 
 ### **v4.6.1 (`V4.6.1/`) — PySide6 Liquid-Glass Rewrite, Dedicated Audio Engine, WASAPI Exclusive, AutoEQ & Visualizer**
 
