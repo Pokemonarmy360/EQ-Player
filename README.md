@@ -3,10 +3,10 @@
 
 # 🎧 EQ Player — Windows Lossless Audio Player & 31-Band Studio Equalizer
 
-A modern, high-resolution **Windows desktop music player and real-time audio equalizer** built with **PySide6 (Qt6)** and a lock-free 32-bit float DSP engine (`audio_engine.py`) for **FLAC, WAV, OGG, Opus, MP3, M4A, AAC, and MP4** playback. Designed as a sleek, liquid-glass **Poweramp-inspired desktop alternative** featuring **WASAPI Exclusive** output, `soxr` HQ streaming resampling, **SQLite library browsing**, **5 themes** with cover-adaptive accents, **parametric & GraphicEQ AutoEQ** import, ReplayGain, in-app diagnostics, interactive synced lyrics, and a 48-band pitch-black music visualizer.
+A modern, high-resolution **Windows desktop music player and real-time audio equalizer** built with **PySide6 (Qt6)** and an isolated multiprocessing **32-bit float DSP engine** (`audio_ipc.py` + `audio_engine.py`) for **FLAC, WAV, OGG, Opus, MP3, M4A, AAC, and MP4** playback. Designed as a sleek, liquid-glass **Poweramp-inspired desktop alternative** featuring **WASAPI Exclusive** (blocking MMCSS `"Pro Audio"` writer), **System-Wide EQ Mode (VB-Cable)**, **DVC (Direct Volume Control)**, `soxr` HQ streaming resampling, a **non-destructive Tag, Artwork & Lyrics Editor**, **SQLite library browsing**, **5 themes** with cover-adaptive accents, **parametric & GraphicEQ AutoEQ** import, ReplayGain, Poweramp-style diagnostics, **Discord Rich Presence**, interactive synced lyrics, and a 48-band pitch-black music visualizer.
 
 > ⚡ **Don't want to mess with Python or `.py` files?**
-> Skip all setup and head straight to the **[Releases (V5.0.0)](https://github.com/Pokemonarmy360/EQ-Player/releases/tag/V5)** page to download the standalone **`EQPlayer.exe`** — ready to use right out of the box!
+> Skip all setup and head straight to the **[Releases (V5.5.0)](https://github.com/Pokemonarmy360/EQ-Player/releases)** page to download **`EQPlayer-Setup-5.5.0.exe`** — fast per-user Windows installer with no admin prompt, desktop shortcut, MIT license, and Discord Rich Presence ready out of the box!
 
 > 🚀 **Tag along & stay tuned!** We're releasing builds milestone by milestone from the early foundation upward—**star** or **watch** this repo to follow along, because even bigger upgrades are already in the works!
 
@@ -16,25 +16,26 @@ A modern, high-resolution **Windows desktop music player and real-time audio equ
 
 The goal of **EQ Player** is to bring a responsive, dedicated **Poweramp-inspired desktop music & equalizer experience** to Windows—focused on clean lossless audio playback, DAC/IEM-friendly DSP shaping, and modern visual polish without heavy bloat.
 
-This is an independent, **solo-created open-source project** built end-to-end by one creator ([@Pokemonarmy360](https://github.com/Pokemonarmy360)).
+This is an independent, **solo-created open-source project** built end-to-end by one creator ([@Pokemonarmy360](https://github.com/Pokemonarmy360)), released under the **[MIT License](LICENSE)**.
 
 ---
 
-## ✨ Key Features (v5.0.0)
+## ✨ Key Features (v5.5.0)
 
-- **🎨 5 Themes, Adaptive Accents & Liquid-Glass Launch Splash (`theme.py`):** Choose between **Black Glass**, **White Glass**, **Black Neon Green**, **Black Neon Orange**, and **Low (Performance)** — complete with WCAG contrast-checked cover-adaptive accents, animated crossfades, a futuristic **`LiquidGlassSplash`** launch screen, responsive **Vertical / Split Stage** auto-layout, and borderless **`<kbd>F11</kbd>`** full-screen mode.
-- **🔊 Lock-Free Ring-Buffer Audio Engine & WASAPI Exclusive (`audio_engine.py`):** Producer thread + lock-free **SPSC ring buffer** with zero callback locks/allocations, offline **WASAPI Exclusive** rate/dtype probing, **Follow Track Rate** (clock-family matched) & **Fixed Output Rate** modes, **`soxr` HQ resampling**, **TPDF dither** for `int16`, smooth fade-in/out transitions, **gapless playback**, USB port-prefix fuzzy device matching, and DAC unplug detection.
-- **🗂️ SQLite Music Library & Artist Portraits (`library_db.py`):** Multi-folder persistent library with low-priority background indexing (`LibraryIndexer` yields during audio underruns), virtualized **`QListView`** browsing across **Folders**, **All Songs**, **Artists**, **Albums**, and **Composers**, strict `;` multi-tag splitting, and optional **Deezer** (with Wikipedia fallback) artist portraits cached locally.
-- **🎛️ Swipeable 10/31-Band Studio EQ + Parametric AutoEQ & Safety FX:**
-  - **Page 1 (Equalizer):** Toggle seamlessly between **10-band Normal** and **31-band Pro (`20 Hz – 20 kHz`)** with **13 built-in presets**, smooth curve carryover across modes, inline numeric dB editing, and upgraded **AutoEQ import** supporting both Equalizer APO **`GraphicEQ:`** and **Parametric (`PK`, `LS`, `HS`, `LSC`, `HSC`)** files fitted via least-squares biquad optimization.
-  - **Page 2 (`Tone, Tempo & Limiter`):** `Bass` & `Treble` shelf filters, `Stereo Expand`, `Balance`, WSOLA `Tempo` (`0.5x – 2.0x`), and an **IEM Safe Hard Limiter** (`-18.0` to `-0.1 dB`).
-- **🩺 In-App Diagnostics Scanner & Privacy-Sanitized Logging (`diagnostics.py`):** Animated **`DiagnosticsOverlay`** showing plain-English health cards (Output Stream, Buffer Stability, Resampler Engine, DSP & Safety), plus **`Copy Advanced Results`** for a sanitized technical report (usernames/paths redacted), rotating `app.log`, and `faulthandler` `crash.log`.
-- **🎧 ReplayGain, Visualizer & Synced Lyrics:** `ReplayGain` (`Off` / `Track` / `Album`) with peak protection, pitch-black **48-band FFT spectrum visualizer** (auto dark override on `White Glass`), wrapped **`LyricsBlossomCard`** with click-to-seek, `Ctrl+F` instant search, infinite Shuffle + Folder Loop, global Windows media keys, and persistent session restore.
+- **⚡ Isolated Multiprocessing Audio Engine & WASAPI Exclusive (`audio_ipc.py`, `audio_engine.py`):** Runs decoding, DSP, and playback in a dedicated child OS process with SharedMemory IPC, Windows `1 ms` timer resolution, `ABOVE_NORMAL` priority, Job Object cleanup, and GC pause during active playback. Features a blocking **`stream.write()` + MMCSS `"Pro Audio"`** WASAPI Exclusive writer (`blocksize=0` native period first, `110 ms` default latency) that eliminates PortAudio callback popping on CX31993 and similar USB DACs, alongside **Follow Track Rate** / **Fixed Output Rate**, **`soxr` HQ resampling**, **noise-shaped `int16` dither**, **gapless playback**, and silent **USB hot-plug auto-refresh**.
+- **🌐 System-Wide EQ Mode (VB-Cable) & DVC (`dvc_win.py`):** Route audio from any Windows app through `CABLE Input` → 32-bit float EQ/DSP → your headphones/DAC with a dedicated **LIVE `SystemEqStage`** UI, echo-loop protection, and Windows **`CABLE Input` volume/mute mirroring**. Adds **DVC (Direct Volume Control)** via Windows `IAudioEndpointVolume` with a smooth `54 dB` log-dB taper fallback.
+- **🏷️ Non-Destructive Tag, Artwork & Lyrics Editor (`tag_editor_ui.py`, `library_db.py`):** Edit track metadata, lyrics, and artwork (**Song / Album / Artist / Composer**) inside `library.db` overrides without modifying your original audio files. Supports **iTunes-first** online artwork fetching (with Deezer, Cover Art Archive, MusicBrainz, and Wikipedia fallbacks), LRCLIB / `lyrics.ovh` lyrics search, drag-and-drop art import, embedded role-art extraction, and `.lrc` / `.txt` export.
+- **🎨 5 Themes, Adaptive Accents & Liquid-Glass Launch Splash (`theme.py`):** Choose between **Black Glass**, **White Glass**, **Black Neon Green**, **Black Neon Orange**, and **Low (Performance)** — complete with WCAG contrast-checked cover-adaptive accents, animated crossfades, **`LiquidGlassSplash`**, responsive **Vertical / Split Stage** auto-layout, **System Tray** with **single-instance protection**, and borderless **`<kbd>F11</kbd>`** full-screen mode.
+- **🎛️ Swipeable 10/31-Band Studio EQ + Parametric AutoEQ & Warmth:** Toggle seamlessly between **10-band Normal** and **31-band Pro (`20 Hz – 20 kHz`)** with **13 built-in presets**, smooth curve carryover, **Auto-Headroom Preamp**, **AutoEQ** (`GraphicEQ:` & Parametric `PK`/`LS`/`HS`/`LSC`/`HSC` biquad fitting), **Warmth** dial (`175 Hz` / `7.8 kHz`), `Bass` & `Treble` shelves, `Stereo Expand`, `Balance`, WSOLA `Tempo` (`0.5x – 2.0x`), and an **IEM Safe Hard Limiter**.
+- **🩺 Poweramp-Style Diagnostics & Privacy-Sanitized Logging (`diagnostics.py`, `diagnostics_ui.py`):** 4-section 2×2 **`DiagnosticsOverlay`** with a Capability Verdict banner, animated score ring, **`Detailed Values`** view, and **`Copy Full Report`** (paths/usernames redacted), plus rotating `app.log` and `faulthandler` `crash.log` — zero `psutil` dependency.
+- **💬 Discord Rich Presence (`discord_rpc.py`):** Native Windows Named Pipe integration displaying *Listening to `[song]` on EQ Player* with album art, corner `EQ Player` badge, live synced seek bar, and a **`Get EQ Player`** button *(included in the Windows Setup installer; source builds leave Client ID blank)*.
+- **🎧 ReplayGain, Visualizer & Synced Lyrics:** `ReplayGain` (`Off` / `Track` / `Album`), pitch-black **48-band FFT spectrum visualizer** (auto dark override on `White Glass`), wrapped **`LyricsBlossomCard`** with click-to-seek, `Ctrl+F` instant search, infinite Shuffle + Folder Loop, global Windows media keys, and persistent session restore.
 
 ---
 
 ## 📁 Repository Structure
 
+- [`LICENSE`](LICENSE) — MIT License (`Copyright (c) 2026 Pokemonarmy360`)
 - [`V1/playerV1.py`](V1/playerV1.py) — Base 10-band FLAC player (`v1`)
 - [`V2/playerV2.py`](V2/playerV2.py) — 20-band multi-format player with queue, artwork & device selector (`v2`)
 - [`V3/playerV3.py`](V3/playerV3.py) — 10/31-band studio EQ, presets, M4A/AAC, seek bar, synced lyrics & ambient glow (`v3`)
@@ -70,13 +71,81 @@ This is an independent, **solo-created open-source project** built end-to-end by
 
 </details>
 
+<details>
+<summary><b>📦 <code>V5.5.0/</code></b> — Multiprocessing audio engine, System-Wide EQ, DVC, Tag Editor, Discord RPC &amp; Setup installer (<code>v5.5.0</code>)</summary>
+
+<br />
+
+| File | Description |
+| :--- | :--- |
+| [`V5.5.0/playerV5_5.py`](V5.5.0/playerV5_5.py) | Main PySide6 app, `SystemEqStage`, System Tray, single-instance guard, hot-plug watcher &amp; Discord/Tag Editor wiring |
+| [`V5.5.0/audio_engine.py`](V5.5.0/audio_engine.py) | 32-bit float DSP engine, blocking `stream.write()` + MMCSS `"Pro Audio"` Exclusive writer, VB-Cable capture &amp; volume mirroring |
+| [`V5.5.0/audio_ipc.py`](V5.5.0/audio_ipc.py) | Isolated multiprocessing audio worker, SharedMemory IPC, Windows Job Object &amp; `1 ms` timer priority |
+| [`V5.5.0/dvc_win.py`](V5.5.0/dvc_win.py) | Windows `IAudioEndpointVolume` COM wrapper for Direct Volume Control (DVC) &amp; mute state reading |
+| [`V5.5.0/library_db.py`](V5.5.0/library_db.py) | SQLite WAL library, `track_overrides` / `lyrics_override`, embedded role artwork extraction &amp; **iTunes-first** online fetchers |
+| [`V5.5.0/tag_editor_ui.py`](V5.5.0/tag_editor_ui.py) | Non-destructive Track &amp; Entity Tag, Artwork &amp; Lyrics Editor overlay with drag-and-drop art and `.lrc`/`.txt` export |
+| [`V5.5.0/diagnostics.py`](V5.5.0/diagnostics.py) | Rotating logs, `faulthandler` crash logger, path sanitizer &amp; zero-`psutil` hardware/codec report generator |
+| [`V5.5.0/diagnostics_ui.py`](V5.5.0/diagnostics_ui.py) | Poweramp-style 4-section Diagnostics overlay with Capability Verdict, `Detailed Values` &amp; `Copy Full Report` |
+| [`V5.5.0/discord_rpc.py`](V5.5.0/discord_rpc.py) | Zero-dependency Windows Named Pipe Discord Rich Presence (`DEFAULT_DISCORD_CLIENT_ID = ""` in public source) |
+| [`V5.5.0/theme.py`](V5.5.0/theme.py) | Theme definitions (5 themes), WCAG contrast-checked adaptive accents &amp; stylesheet builder |
+| [`V5.5.0/requirements.txt`](V5.5.0/requirements.txt) | Python dependency list for source builds |
+| [`V5.5.0/icon.ico`](V5.5.0/icon.ico) | Multi-resolution Windows app, tray &amp; installer icon |
+| [`V5.5.0/version_info.txt`](V5.5.0/version_info.txt) | Windows executable metadata (`5.5.0.0`, MIT License copyright) |
+| [`V5.5.0/EQPlayer_v5_5.spec`](V5.5.0/EQPlayer_v5_5.spec) | PyInstaller `--onedir` build specification |
+| [`V5.5.0/EQPlayer_Setup.iss`](V5.5.0/EQPlayer_Setup.iss) | Inno Setup 6 per-user Windows installer script (`EQPlayer-Setup-5.5.0.exe`) |
+| [`V5.5.0/build_v5_5.ps1`](V5.5.0/build_v5_5.ps1) | One-command build script (PyInstaller + Inno Setup) |
+
+</details>
+
 ---
 
 ## 📦 Versions
 
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/da0344cd-8b2d-43ed-8627-7f314a61808d" alt="What's New in V5.0" width="100%" />
-</p>
+### **v5.5.0 (`V5.5.0/`) — Multiprocessing Audio Engine, System-Wide EQ (VB-Cable), DVC, Tag Editor, Discord RPC & Setup Installer**
+
+#### ✨ New Features Added
+- **Isolated Multiprocessing Audio Engine (`V5.5.0/audio_ipc.py`):** Audio decoding, DSP, and streaming run in a dedicated child OS process with SharedMemory IPC, Windows Job Object (`KILL_ON_JOB_CLOSE`), `timeBeginPeriod(1)`, `ABOVE_NORMAL_PRIORITY_CLASS`, and GC pause during active playback so GUI rendering never interrupts real-time audio.
+- **WASAPI Exclusive Blocking Writer (`V5.5.0/audio_engine.py`):** Normal local WASAPI Exclusive playback now uses a dedicated blocking `stream.write()` writer thread registered with Windows **MMCSS `"Pro Audio"`** (`blocksize=0` native period first, `110 ms` default latency), eliminating PortAudio callback popping on CX31993 and similar USB DAC dongles.
+- **System-Wide EQ Mode (VB-Cable):** Route audio from any Windows app through `CABLE Input` → 32-bit float EQ/DSP → your headphones/DAC, complete with a dedicated **LIVE `SystemEqStage`** view (`EQ Bypass`, `Mute`, `Open EQ`, `Exit to Music Player`), echo-loop guard, and Windows **`CABLE Input` volume/mute mirroring**.
+- **DVC — Direct Volume Control (`V5.5.0/dvc_win.py`):** Added Windows `IAudioEndpointVolume` hardware volume control with a smooth `54 dB` log-dB taper fallback and dedicated mute state memory.
+- **Non-Destructive Tag, Artwork & Lyrics Editor (`V5.5.0/tag_editor_ui.py`):** Edit metadata, lyrics, and artwork (**Song / Album / Artist / Composer**) inside `library.db` overrides without modifying original audio files. Uses **iTunes-first** online artwork search (with Deezer, Cover Art Archive, MusicBrainz, and Wikipedia fallbacks), LRCLIB / `lyrics.ovh` lyrics fetch, drag-and-drop art import, and `.lrc` / `.txt` export.
+- **Poweramp-Style Diagnostics Dashboard (`V5.5.0/diagnostics_ui.py`):** Replaced simple health cards with a 4-section 2×2 diagnostic overview featuring a Capability Verdict banner, animated score ring, **`Detailed Values`** toggle, and **`Copy Full Report`** button (zero `psutil` dependency).
+- **Discord Rich Presence (`V5.5.0/discord_rpc.py`):** Shows *Listening to `[song]` on EQ Player* with album art, corner `EQ Player` badge, live synced seek bar, and a **`Get EQ Player`** button *(visible to other Discord users — Discord hides buttons on your own profile)*. Included in **`EQPlayer-Setup-5.5.0.exe`**; public source intentionally leaves `DEFAULT_DISCORD_CLIENT_ID = ""`.
+- **System Tray, Single-Instance Guard & Hot-Plug Watcher:** Minimize-to-taskbar vs. play-in-tray close behavior, tray controls, `QLocalServer` single-instance protection (double-clicking restores the running window instead of spawning duplicates), and silent output device hot-plug auto-refresh.
+- **Audio, Licensing & Installer Polish:** Added **Auto-Headroom Preamp**, **Warmth** dial (`175 Hz` / `7.8 kHz`), noise-shaped `int16` dither, repository **`LICENSE`** (**MIT**), and a fast-startup **`--onedir` Inno Setup 6 installer (`EQPlayer-Setup-5.5.0.exe`)** with optional launch-at-startup.
+
+#### 🛠️ Bug Fixes & Optimizations
+- Fixed **pause glitch** repeating the last beat in WASAPI Exclusive / Shared mode (writer now writes continuous silence while paused and active).
+- Fixed **unpause dead** after toggling WASAPI Exclusive while paused, seeking, or reaching track EOF (`stream.start()` + writer restart lifecycle).
+- Fixed **System-Wide EQ Mode exit** leaving the UI transport button stuck on Pause.
+- Fixed **Windows volume slider disconnected** in System-Wide EQ Mode by polling and mirroring the `CABLE Input` endpoint volume and mute state.
+- Fixed **EQ preset dropdown** not auto-matching active slider curves across 10/31-band modes.
+- Fixed **Refresh button** disrupting the stage/visualizer layout during device refresh.
+- Fixed **Folders tab** hiding the `Added Songs` bucket when only a single music folder was added.
+- Fixed **Tag Editor** active sub-tab contrast (`Composer` tab readability) and escaped `"Info && Artwork"`.
+- Fixed **Settings panel clipping** the `Refresh` button on long device names (widened panel to `432 px`).
+- Fixed **Signal Path Pill** color rule: amber strictly when WASAPI Exclusive is OFF; album-art adaptive accent when Exclusive is ON.
+- Fixed **Tag / Lyrics compatibility**: `USLT` truncation, UTF-8 BOM & full LRC timestamp formats, synced-first lyrics decoding, `SYLT` conversion, and embedded role artwork extraction.
+- Fixed **Setup `.exe` metadata**: updated `File version` from `0.0.0.0` to `5.5.0.0` with MIT License copyright.
+
+#### 🗑️ Removed / Replaced
+- Replaced standalone `--onefile` `EQPlayer.exe` with the fast-startup **`--onedir` Windows Setup installer (`EQPlayer-Setup-5.5.0.exe`)**.
+- Replaced in-process audio playback with the isolated multiprocessing worker (`audio_ipc.py`).
+- Replaced PortAudio WASAPI Exclusive callback playback with the blocking `stream.write()` + MMCSS `"Pro Audio"` writer.
+- Removed `Online Artist Photos` and `Use media keys` toggles from Settings (both stay ON by default).
+- Replaced clipboard-only diagnostics with the 4-section Poweramp-style `DiagnosticsOverlay`.
+
+#### How to Install / Run v5.5.0
+- **Option 1 — Easy Windows Setup Installer (Recommended for most users):**
+  Download and run **`EQPlayer-Setup-5.5.0.exe`** directly from **[GitHub Releases](https://github.com/Pokemonarmy360/EQ-Player/releases)** — no Python installation needed, includes Discord Rich Presence out of the box!
+- **Option 2 — Run from Python Source:**
+  *(Make sure all files inside `V5.5.0/` stay together in the same folder. Copy the root [`LICENSE`](LICENSE) file into `V5.5.0/` if compiling the Inno Setup installer locally with `build_v5_5.ps1`. Supply your own Discord Client ID in `discord_rpc.py` or Settings if you want Rich Presence.)*
+```bash
+pip install -r V5.5.0/requirements.txt
+python V5.5.0/playerV5_5.py
+```
+
+---
 
 ### **v5.0.0 (`V5.0.0/`) — Lock-Free SPSC Audio Engine, SQLite Music Library, 5 Themes, Parametric AutoEQ & Diagnostics**
 
@@ -154,7 +223,7 @@ python V5.0.0/playerV5_0.py
   <br />
   <img width="32%" alt="Library Queue & Ctrl+F Search" src="https://github.com/user-attachments/assets/8be9a86b-3bbc-4f97-96bf-e2c3ceac86b8" />
   <img width="32%" alt="Wrapped Synced Lyrics Card" src="https://github.com/user-attachments/assets/0100f58f-0e21-4bc3-a7d9-dbce72d665a5" />
-  <img width="32%" alt="Settings — WASAPI Exclusive, Visualizer & ReplayGain" src="https://github.com/user-attachments/assets/4a80cb0d-5765-408b-a2e1-b26bc45acc9c" />
+  <img width="32%" alt="Settings — WASAPI Exclusive, Visualizer & ReplayGain" src="https://github.com/user-attachments/assets/4a80cb0d-5765-408b-a8e1-b26bc45acc9c" />
 </p>
 <p align="center">
   <sub><b>Top:</b> Now Playing &nbsp;·&nbsp; Pro EQ + Lyrics &nbsp;·&nbsp; 31-Band Studio EQ &nbsp;|&nbsp; <b>Bottom:</b> Queue & Search &nbsp;·&nbsp; Synced Lyrics &nbsp;·&nbsp; Settings</sub>
