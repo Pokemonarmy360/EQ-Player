@@ -6,7 +6,7 @@
 A modern, high-resolution **Windows desktop music player and real-time audio equalizer** built with **PySide6 (Qt6)** and an isolated multiprocessing **32-bit float DSP engine** (`audio_ipc.py` + `audio_engine.py`) for **FLAC, WAV, OGG, Opus, MP3, M4A, AAC, and MP4** playback. Designed as a sleek, liquid-glass **Poweramp-inspired desktop alternative** featuring **WASAPI Exclusive** (blocking MMCSS `"Pro Audio"` writer), **System-Wide EQ Mode (VB-Cable)**, **DVC (Direct Volume Control)**, `soxr` HQ streaming resampling, a **non-destructive Tag, Artwork & Lyrics Editor**, **SQLite library browsing**, **5 themes** with cover-adaptive accents, **parametric & GraphicEQ AutoEQ** import, ReplayGain, Poweramp-style diagnostics, **Discord Rich Presence**, interactive synced lyrics, and a 48-band pitch-black music visualizer.
 
 > ⚡ **Don't want to mess with Python or `.py` files?**
-> Skip all setup and head straight to the **[Releases (V5.5.0)](https://github.com/Pokemonarmy360/EQ-Player/releases)** page to download **`EQPlayer-Setup-5.5.0.exe`** — fast per-user Windows installer with no admin prompt, desktop shortcut, MIT license, and Discord Rich Presence ready out of the box!
+> Skip all setup and head straight to the **[Releases (V5.5.0)](https://github.com/Pokemonarmy360/EQ-Player/releases/tag/V5.5)** page to download **`EQPlayer-Setup-5.5.0.exe`** — fast per-user Windows installer with no admin prompt, desktop shortcut, MIT license, and Discord Rich Presence ready out of the box!
 
 > 🚀 **Tag along & stay tuned!** We're releasing builds milestone by milestone from the early foundation upward—**star** or **watch** this repo to follow along, because even bigger upgrades are already in the works!
 
@@ -100,6 +100,11 @@ This is an independent, **solo-created open-source project** built end-to-end by
 ---
 
 ## 📦 Versions
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/0d7018d3-483a-4748-be74-8b186b266db7" alt="What's New in V5.5" width="100%" />
+
+</p>
 
 ### **v5.5.0 (`V5.5.0/`) — Multiprocessing Audio Engine, System-Wide EQ (VB-Cable), DVC, Tag Editor, Discord RPC & Setup Installer**
 
