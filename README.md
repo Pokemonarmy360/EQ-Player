@@ -147,6 +147,10 @@ python V5.5.0/playerV5_5.py
 
 ---
 
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/da0344cd-8b2d-43ed-8627-7f314a61808d" alt="What's New in V5.0" width="100%" />
+</p>
+
 ### **v5.0.0 (`V5.0.0/`) — Lock-Free SPSC Audio Engine, SQLite Music Library, 5 Themes, Parametric AutoEQ & Diagnostics**
 
 #### ✨ New Features Added
