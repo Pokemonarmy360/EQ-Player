@@ -72,7 +72,7 @@ This is an independent, **solo-created open-source project** built end-to-end by
 </details>
 
 <details>
-<summary><b>📦 <code>V5.5.0/</code></b> — Multiprocessing audio engine, System-Wide EQ, DVC, Tag Editor, Discord RPC &amp; Setup installer (<code>v5.5.0</code>)</summary>
+<summary><b>📦 <code>V5.5.0/</code></b> — Multiprocessing audio engine, System-Wide EQ, DVC, Tag Editor, Discord RPC (<code>v5.5.0</code>)</summary>
 
 <br />
 
