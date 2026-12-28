@@ -1,4 +1,4 @@
-<img width="1280" height="520" alt="eq_player_v5_5_banner_v3" src="https://github.com/user-attachments/assets/d958a54b-63da-4717-b437-250f0de4fc07" />
+<img width="1280" height="520" alt="eq_player_v5_5_banner" src="https://github.com/user-attachments/assets/0d44594b-9f9e-44ab-9f4f-a05fa17d7686" />
 
 
 # 🎧 EQ Player — Windows Lossless Audio Player & 31-Band Studio Equalizer
